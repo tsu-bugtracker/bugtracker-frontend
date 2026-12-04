@@ -16,6 +16,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { parseApiError } from '@/lib/api-error';
@@ -74,6 +81,7 @@ function RegisterPage() {
   const navigate = useNavigate();
   const registerMutation = useRegister();
   const [showPassword, setShowPassword] = useState(false);
+  const [termsOpen, setTermsOpen] = useState(false);
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -273,12 +281,18 @@ function RegisterPage() {
                   />
                 )}
               />
-              <Label
-                htmlFor="acceptTerms"
-                className="font-normal leading-snug"
-              >
-                Я принимаю условия использования
-              </Label>
+              <div className="text-sm font-normal leading-snug">
+                <Label htmlFor="acceptTerms" className="inline font-normal">
+                  Я принимаю
+                </Label>{' '}
+                <button
+                  type="button"
+                  onClick={() => setTermsOpen(true)}
+                  className="text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  условия использования
+                </button>
+              </div>
             </div>
             {form.formState.errors.acceptTerms && (
               <p className="text-xs text-destructive">
@@ -286,6 +300,47 @@ function RegisterPage() {
               </p>
             )}
           </div>
+
+          <Dialog open={termsOpen} onOpenChange={setTermsOpen}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Условия использования</DialogTitle>
+                <DialogDescription>
+                  Правила работы в системе BugTrack
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-3 text-sm text-muted-foreground">
+                <p>
+                  BugTrack — рабочее пространство команды для учёта багов,
+                  задач и релизов.
+                </p>
+                <ul className="list-disc space-y-1.5 pl-5">
+                  <li>
+                    Указывайте достоверные данные при регистрации и используйте
+                    один аккаунт для работы.
+                  </li>
+                  <li>
+                    Описывайте баги корректно: не публикуйте чужие
+                    персональные данные, конфиденциальную информацию и
+                    вредоносный контент.
+                  </li>
+                  <li>
+                    Не передавайте доступ к аккаунту третьим лицам:
+                    ответственность за действия в системе несёт владелец
+                    учётной записи.
+                  </li>
+                  <li>
+                    Администраторы проекта могут изменять роли и ограничивать
+                    доступ при нарушении правил.
+                  </li>
+                </ul>
+                <p>
+                  Продолжая регистрацию, вы подтверждаете, что ознакомились с
+                  этими правилами и согласны их соблюдать.
+                </p>
+              </div>
+            </DialogContent>
+          </Dialog>
 
           <Button
             type="submit"
