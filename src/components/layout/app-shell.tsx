@@ -140,8 +140,8 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-muted/20">
-      <header className="sticky top-0 z-30 h-14 shrink-0 border-b bg-background">
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="sticky top-0 z-30 h-14 shrink-0 border-b bg-card">
         <div className="flex h-full items-center gap-3 px-4">
           <Link to="/projects" className="flex items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-md bg-blue-600 text-sm font-bold text-white">
@@ -292,7 +292,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
       <div className="flex flex-1">
         {projectId && (
-          <aside className="hidden w-60 shrink-0 flex-col border-r bg-background md:flex">
+          <aside className="hidden w-60 shrink-0 flex-col border-r bg-card md:flex">
             <div className="border-b px-4 py-4">
               <p className="text-[11px] font-semibold tracking-wide text-muted-foreground">
                 РАБОЧЕЕ ПРОСТРАНСТВО
