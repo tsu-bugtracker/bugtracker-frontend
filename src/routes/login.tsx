@@ -16,7 +16,6 @@ import {
   useResendVerification,
 } from '@/api/generated/auth/auth';
 import { AuthCardLayout } from '@/components/auth/auth-card-layout';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import {
   CardContent,
@@ -26,8 +25,16 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+  formatCountdown,
+  RESEND_COOLDOWN_SECONDS,
+  useCountdown,
+} from '@/hooks/use-countdown';
 import { parseApiError } from '@/lib/api-error';
+import { isRateLimitError } from '@/lib/auth-errors';
 import { useAuthStore } from '@/store/auth-store';
+
+const RATE_LIMIT_COOLDOWN_SECONDS = 900;
 
 const loginSchema = z.object({
   email: z
@@ -43,12 +50,28 @@ type LoginErrorKind =
   | 'invalid'
   | 'blocked'
   | 'unverified'
+  | 'rateLimit'
   | 'service'
   | 'unknown';
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
 });
+
+const GENERIC_ERROR_MESSAGES = new Set([
+  'Не удалось выполнить запрос. Попробуйте ещё раз.',
+  'Сервис временно недоступен. Попробуйте позже',
+]);
+
+function isGenericErrorMessage(message: string): boolean {
+  const trimmed = message.trim();
+
+  return (
+    !trimmed ||
+    GENERIC_ERROR_MESSAGES.has(trimmed) ||
+    /^request failed with status code/i.test(trimmed)
+  );
+}
 
 function getLoginErrorKind(error: ParsedApiError | null): LoginErrorKind | null {
   if (!error) {
@@ -67,6 +90,10 @@ function getLoginErrorKind(error: ParsedApiError | null): LoginErrorKind | null 
 
   if (code.includes('NOT_VERIFIED') || code.includes('UNVERIFIED')) {
     return 'unverified';
+  }
+
+  if (error.status === 429 || isRateLimitError(error)) {
+    return 'rateLimit';
   }
 
   if (error.isNetworkOrServerError) {
@@ -90,68 +117,206 @@ function LoginPage() {
   return <LoginForm />;
 }
 
-function LoginErrorAlert({
+function LoginFormError({
   kind,
   error,
-  onResend,
-  isResending,
 }: {
   kind: LoginErrorKind;
   error: ParsedApiError;
-  onResend: () => void;
-  isResending: boolean;
 }) {
   if (kind === 'invalid') {
     return (
-      <Alert variant="destructive">
-        <AlertTitle>Неверный e-mail или пароль</AlertTitle>
-      </Alert>
-    );
-  }
-
-  if (kind === 'blocked') {
-    return (
-      <Alert variant="destructive">
-        <AlertTitle>Аккаунт заблокирован</AlertTitle>
-        <AlertDescription>{error.message}</AlertDescription>
-      </Alert>
-    );
-  }
-
-  if (kind === 'unverified') {
-    return (
-      <Alert variant="destructive">
-        <AlertTitle>Подтвердите e-mail</AlertTitle>
-        <AlertDescription>
-          <p>{error.message}</p>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onResend}
-            disabled={isResending}
-          >
-            {isResending && <Loader2 className="size-3.5 animate-spin" />}
-            Отправить письмо повторно
-          </Button>
-        </AlertDescription>
-      </Alert>
+      <div
+        role="alert"
+        className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      >
+        Неверный e-mail или пароль.
+      </div>
     );
   }
 
   if (kind === 'service') {
     return (
-      <Alert variant="destructive">
-        <AlertTitle>Сервис временно недоступен. Попробуйте позже</AlertTitle>
-      </Alert>
+      <div
+        role="alert"
+        className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      >
+        Сервис временно недоступен. Попробуйте позже.
+      </div>
     );
   }
 
   return (
-    <Alert variant="destructive">
-      <AlertTitle>Не удалось войти</AlertTitle>
-      <AlertDescription>{error.message}</AlertDescription>
-    </Alert>
+    <div
+      role="alert"
+      className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+    >
+      {error.message}
+    </div>
+  );
+}
+
+function BlockedState({
+  error,
+  onBack,
+}: {
+  error: ParsedApiError;
+  onBack: () => void;
+}) {
+  return (
+    <AuthCardLayout>
+      <CardHeader className="gap-1.5">
+        <CardTitle className="text-xl">Аккаунт заблокирован</CardTitle>
+        <CardDescription>
+          Администратор ограничил доступ к вашему аккаунту.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {isGenericErrorMessage(error.message)
+            ? 'Вход невозможен, пока ограничение не будет снято.'
+            : error.message}
+        </div>
+
+        <Button asChild size="lg" className="w-full">
+          <a href="mailto:support@bugtracker.orexi4.ru">
+            Написать в поддержку
+          </a>
+        </Button>
+
+        <Button
+          type="button"
+          variant="link"
+          className="w-full"
+          onClick={onBack}
+        >
+          Войти под другим аккаунтом
+        </Button>
+      </CardContent>
+    </AuthCardLayout>
+  );
+}
+
+function UnverifiedState({
+  email,
+  onBack,
+}: {
+  email: string;
+  onBack: () => void;
+}) {
+  const { secondsLeft, start } = useCountdown(0);
+  const resendMutation = useResendVerification();
+  const isPending = resendMutation.isPending;
+  const isDisabled = isPending || secondsLeft > 0;
+
+  const handleResend = () => {
+    if (isDisabled) {
+      return;
+    }
+
+    resendMutation.mutate(
+      { data: { email } },
+      {
+        onSuccess: () => {
+          start(RESEND_COOLDOWN_SECONDS);
+          toast.success('Письмо с подтверждением отправлено повторно');
+        },
+        onError: (error) => toast.error(parseApiError(error).message),
+      },
+    );
+  };
+
+  return (
+    <AuthCardLayout>
+      <CardHeader className="gap-1.5">
+        <CardTitle className="text-xl">Подтвердите e-mail</CardTitle>
+        <CardDescription>Аккаунт ещё не активирован.</CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Мы отправили письмо на {email}. Перейдите по ссылке из письма, чтобы
+          войти.
+        </div>
+
+        <Button
+          type="button"
+          size="lg"
+          className="w-full"
+          onClick={handleResend}
+          disabled={isDisabled}
+        >
+          {isPending && <Loader2 className="size-4 animate-spin" />}
+          {secondsLeft > 0
+            ? `Отправить повторно через ${formatCountdown(secondsLeft)}`
+            : 'Отправить письмо повторно'}
+        </Button>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Письмо не пришло? Проверьте папку «Спам».
+        </p>
+
+        <Button
+          type="button"
+          variant="link"
+          className="w-full"
+          onClick={onBack}
+        >
+          Войти под другим аккаунтом
+        </Button>
+      </CardContent>
+    </AuthCardLayout>
+  );
+}
+
+function RateLimitState({ onBack }: { onBack: () => void }) {
+  const { secondsLeft } = useCountdown(RATE_LIMIT_COOLDOWN_SECONDS);
+
+  return (
+    <AuthCardLayout>
+      <CardHeader className="gap-1.5">
+        <CardTitle className="text-xl">Вход недоступен</CardTitle>
+        <CardDescription>
+          Слишком много неудачных попыток входа.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        <div
+          role="alert"
+          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          Вход заблокирован на 15 минут из соображений безопасности.
+        </div>
+
+        <div className="space-y-1 text-center">
+          <p className="text-sm text-muted-foreground">
+            Повторите попытку через
+          </p>
+          <p className="text-3xl font-semibold tabular-nums">
+            {formatCountdown(secondsLeft)}
+          </p>
+        </div>
+
+        <Button
+          type="button"
+          size="lg"
+          className="w-full"
+          disabled={secondsLeft > 0}
+          onClick={onBack}
+        >
+          Войти
+        </Button>
+
+        <Button asChild variant="link" className="w-full">
+          <Link to="/forgot-password">Восстановить пароль</Link>
+        </Button>
+      </CardContent>
+    </AuthCardLayout>
   );
 }
 
@@ -161,13 +326,6 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
 
   const loginMutation = useLogin();
-  const resendMutation = useResendVerification({
-    mutation: {
-      onSuccess: () =>
-        toast.success('Письмо с подтверждением отправлено повторно'),
-      onError: (error) => toast.error(parseApiError(error).message),
-    },
-  });
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -201,16 +359,24 @@ function LoginForm() {
     }
   });
 
-  const handleResendVerification = () => {
-    const email = form.getValues('email').trim();
+  const handleResetError = () => loginMutation.reset();
 
-    if (!email) {
-      toast.error('Введите e-mail');
-      return;
-    }
+  if (errorKind === 'blocked' && apiError) {
+    return <BlockedState error={apiError} onBack={handleResetError} />;
+  }
 
-    resendMutation.mutate({ data: { email } });
-  };
+  if (errorKind === 'unverified' && apiError) {
+    return (
+      <UnverifiedState
+        email={form.getValues('email').trim()}
+        onBack={handleResetError}
+      />
+    );
+  }
+
+  if (errorKind === 'rateLimit' && apiError) {
+    return <RateLimitState onBack={handleResetError} />;
+  }
 
   return (
     <AuthCardLayout>
@@ -224,12 +390,7 @@ function LoginForm() {
       <CardContent>
         <form noValidate onSubmit={onSubmit} className="space-y-4">
           {errorKind && apiError && (
-            <LoginErrorAlert
-              kind={errorKind}
-              error={apiError}
-              onResend={handleResendVerification}
-              isResending={resendMutation.isPending}
-            />
+            <LoginFormError kind={errorKind} error={apiError} />
           )}
 
           <div className="space-y-2">
