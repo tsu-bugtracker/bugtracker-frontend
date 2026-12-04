@@ -1,5 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Loader2 } from 'lucide-react';
+import { useGetProject } from '@/api/generated/projects/projects';
 import { ProjectWizardStep1 } from '@/components/projects/project-wizard-step1';
+import { ProjectWizardStep2 } from '@/components/projects/project-wizard-step2';
+import { ProjectWizardSuccess } from '@/components/projects/project-wizard-success';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
@@ -7,6 +13,8 @@ interface NewProjectSearch {
   projectId?: string;
   step?: number;
 }
+
+const TOTAL_STEPS = 3;
 
 function normalizeStep(value: unknown): number | undefined {
   if (typeof value !== 'number' && typeof value !== 'string') {
@@ -32,10 +40,15 @@ export const Route = createFileRoute('/_authenticated/projects/new')({
 function NewProjectPage() {
   const { projectId } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const [isCompleted, setIsCompleted] = useState(false);
 
-  const isStep2 = Boolean(projectId);
-  const currentStep = isStep2 ? 2 : 1;
-  const stepLabel = isStep2 ? 'Участники и роли' : 'Данные проекта';
+  const isSuccess = Boolean(projectId) && isCompleted;
+  const currentStep = isSuccess ? 3 : projectId ? 2 : 1;
+  const stepLabel = isSuccess
+    ? 'Проект готов'
+    : projectId
+      ? 'Участники и роли'
+      : 'Данные проекта';
 
   return (
     <div className="p-6">
@@ -49,7 +62,7 @@ function NewProjectPage() {
               Новый проект
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Шаг {currentStep} из 2 · {stepLabel}
+              Шаг {currentStep} из {TOTAL_STEPS} · {stepLabel}
             </p>
           </div>
 
@@ -57,43 +70,43 @@ function NewProjectPage() {
             className="flex flex-wrap items-center gap-2"
             aria-label="Шаги создания проекта"
           >
-            <li>
-              <span
-                aria-current={currentStep === 1 ? 'step' : undefined}
-                className={cn(
-                  'inline-flex items-center rounded-full border px-3 py-1 text-sm',
-                  currentStep === 1
-                    ? 'border-blue-200 bg-blue-50 font-medium text-blue-700'
-                    : 'border-border bg-muted/50 text-muted-foreground',
-                )}
-              >
-                1 · Данные проекта
-              </span>
-            </li>
-            <li>
-              <span
-                aria-current={currentStep === 2 ? 'step' : undefined}
-                className={cn(
-                  'inline-flex items-center rounded-full border px-3 py-1 text-sm',
-                  currentStep === 2
-                    ? 'border-blue-200 bg-blue-50 font-medium text-blue-700'
-                    : 'border-border bg-muted/50 text-muted-foreground',
-                )}
-              >
-                2 · Участники и роли
-              </span>
-            </li>
+            {[
+              '1 · Данные проекта',
+              '2 · Участники и роли',
+              '3 · Готово',
+            ].map((label, index) => {
+              const stepNumber = index + 1;
+
+              return (
+                <li key={label}>
+                  <span
+                    aria-current={
+                      currentStep === stepNumber ? 'step' : undefined
+                    }
+                    className={cn(
+                      'inline-flex items-center rounded-full border px-3 py-1 text-sm',
+                      currentStep === stepNumber
+                        ? 'border-blue-200 bg-blue-50 font-medium text-blue-700'
+                        : stepNumber < currentStep
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                          : 'border-border bg-muted/50 text-muted-foreground',
+                    )}
+                  >
+                    {label}
+                  </span>
+                </li>
+              );
+            })}
           </ol>
         </header>
 
-        {projectId ? (
-          <Card>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                Шаг 2: Участники и роли (projectId: {projectId})
-              </p>
-            </CardContent>
-          </Card>
+        {projectId && isSuccess ? (
+          <ProjectWizardSuccessStep projectId={projectId} />
+        ) : projectId ? (
+          <ProjectWizardStep2
+            projectId={projectId}
+            onFinished={() => setIsCompleted(true)}
+          />
         ) : (
           <ProjectWizardStep1
             onCreated={(id) =>
@@ -107,4 +120,38 @@ function NewProjectPage() {
       </div>
     </div>
   );
+}
+
+function ProjectWizardSuccessStep({ projectId }: { projectId: string }) {
+  const projectQuery = useGetProject(projectId);
+
+  if (projectQuery.isPending) {
+    return (
+      <Card>
+        <CardContent className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
+          <Loader2 className="size-4 animate-spin" />
+          Загружаем проект…
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (projectQuery.isError || !projectQuery.data) {
+    return (
+      <Card>
+        <CardContent className="flex flex-col items-center gap-4 py-16 text-center">
+          <p className="max-w-md text-sm text-muted-foreground">
+            Не удалось загрузить данные проекта. Проект уже создан — откройте
+            его из списка проектов.
+          </p>
+
+          <Button asChild variant="outline">
+            <Link to="/projects">К списку проектов</Link>
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return <ProjectWizardSuccess project={projectQuery.data} />;
 }
