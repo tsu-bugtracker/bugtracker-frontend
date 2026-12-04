@@ -404,7 +404,7 @@ export function ProjectWizardStep2({
                           variant="outline"
                           className="border-amber-200 bg-amber-50 text-amber-700"
                         >
-                          Приглашена
+                          Приглашён
                         </Badge>
                       </TableCell>
 
