@@ -1,9 +1,0 @@
-{
-  "recommendations": [
-    "bradlc.vscode-tailwindcss",
-    "esbenp.prettier-vscode",
-    "oxc.oxc-vscode",
-    "yoavbls.pretty-ts-errors",
-    "usernamehw.errorlens"
-  ]
-}
