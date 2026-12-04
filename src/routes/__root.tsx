@@ -21,7 +21,10 @@ function RootLayout() {
       <Toaster richColors position="top-right" />
       {import.meta.env.DEV && (
         <>
-          <TanStackRouterDevtools position="bottom-left" />
+          <TanStackRouterDevtools
+            position="bottom-right"
+            toggleButtonProps={{ style: { left: 'auto', right: '4.5rem' } }}
+          />
           <ReactQueryDevtools initialIsOpen={false} />
         </>
       )}

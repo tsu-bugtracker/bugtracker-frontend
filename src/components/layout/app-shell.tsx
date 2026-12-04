@@ -127,9 +127,15 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
   };
 
   const handleLogout = () => {
-    logoutMutation.mutate({ data: { refreshToken: refreshToken ?? undefined } });
-    clearAuth();
-    navigate({ to: '/login' });
+    logoutMutation.mutate(
+      { data: { refreshToken: refreshToken ?? undefined } },
+      {
+        onSettled: () => {
+          clearAuth();
+          navigate({ to: '/login' });
+        },
+      },
+    );
   };
 
   const handleSearchOpenChange = (open: boolean) => {
