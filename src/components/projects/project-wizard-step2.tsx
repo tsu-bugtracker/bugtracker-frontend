@@ -231,7 +231,7 @@ export function ProjectWizardStep2({
           >
             <h3 className="text-sm font-semibold">Добавить участника</h3>
 
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start">
               <div className="flex-1 space-y-2">
                 <Label htmlFor="member-email">Email</Label>
                 <Input

@@ -14,7 +14,9 @@ interface NewProjectSearch {
   step?: number;
 }
 
-const TOTAL_STEPS = 3;
+const TOTAL_STEPS = 2;
+
+const WIZARD_STEPS = ['1 · Данные проекта', '2 · Участники и роли'] as const;
 
 function normalizeStep(value: unknown): number | undefined {
   if (typeof value !== 'number' && typeof value !== 'string') {
@@ -43,12 +45,15 @@ function NewProjectPage() {
   const [isCompleted, setIsCompleted] = useState(false);
 
   const isSuccess = Boolean(projectId) && isCompleted;
-  const currentStep = isSuccess ? 3 : projectId ? 2 : 1;
+  const currentStep = isSuccess ? TOTAL_STEPS : projectId ? 2 : 1;
   const stepLabel = isSuccess
     ? 'Проект готов'
     : projectId
       ? 'Участники и роли'
       : 'Данные проекта';
+  const stepCaption = isSuccess
+    ? 'Проект готов'
+    : `Шаг ${currentStep} из ${TOTAL_STEPS} · ${stepLabel}`;
 
   return (
     <div className="p-6">
@@ -61,43 +66,39 @@ function NewProjectPage() {
             <h1 className="mt-1 text-2xl font-semibold tracking-tight">
               Новый проект
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Шаг {currentStep} из {TOTAL_STEPS} · {stepLabel}
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{stepCaption}</p>
           </div>
 
-          <ol
-            className="flex flex-wrap items-center gap-2"
-            aria-label="Шаги создания проекта"
-          >
-            {[
-              '1 · Данные проекта',
-              '2 · Участники и роли',
-              '3 · Готово',
-            ].map((label, index) => {
-              const stepNumber = index + 1;
+          {!isSuccess && (
+            <ol
+              className="flex flex-wrap items-center gap-2"
+              aria-label="Шаги создания проекта"
+            >
+              {WIZARD_STEPS.map((label, index) => {
+                const stepNumber = index + 1;
 
-              return (
-                <li key={label}>
-                  <span
-                    aria-current={
-                      currentStep === stepNumber ? 'step' : undefined
-                    }
-                    className={cn(
-                      'inline-flex items-center rounded-full border px-3 py-1 text-sm',
-                      currentStep === stepNumber
-                        ? 'border-blue-200 bg-blue-50 font-medium text-blue-700'
-                        : stepNumber < currentStep
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                          : 'border-border bg-muted/50 text-muted-foreground',
-                    )}
-                  >
-                    {label}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+                return (
+                  <li key={label}>
+                    <span
+                      aria-current={
+                        currentStep === stepNumber ? 'step' : undefined
+                      }
+                      className={cn(
+                        'inline-flex items-center rounded-full border px-3 py-1 text-sm',
+                        currentStep === stepNumber
+                          ? 'border-blue-200 bg-blue-50 font-medium text-blue-700'
+                          : stepNumber < currentStep
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                            : 'border-border bg-muted/50 text-muted-foreground',
+                      )}
+                    >
+                      {label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </header>
 
         {projectId && isSuccess ? (
