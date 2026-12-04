@@ -76,4 +76,8 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  input[type='password']::-ms-reveal,
+  input[type='password']::-ms-clear {
+    display: none;
+  }
 }
