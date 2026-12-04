@@ -142,11 +142,17 @@ function ProjectsPage() {
 }
 
 function ProjectCard({ project }: { project: ProjectSummaryDto }) {
-  const statusLabel = project.status
-    ? PROJECT_STATUS_LABELS[project.status]
+  // A project is created as ACTIVE but stays a draft until bug tracking is
+  // enabled (active tester added and team finalized).
+  const displayStatus =
+    project.status === 'ACTIVE' && project.bugTrackingEnabled === false
+      ? 'DRAFT'
+      : project.status;
+  const statusLabel = displayStatus
+    ? PROJECT_STATUS_LABELS[displayStatus]
     : undefined;
-  const statusClassName = project.status
-    ? PROJECT_STATUS_CLASSES[project.status]
+  const statusClassName = displayStatus
+    ? PROJECT_STATUS_CLASSES[displayStatus]
     : undefined;
 
   return (

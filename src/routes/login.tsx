@@ -88,7 +88,13 @@ function getLoginErrorKind(error: ParsedApiError | null): LoginErrorKind | null 
     return 'blocked';
   }
 
-  if (code.includes('NOT_VERIFIED') || code.includes('UNVERIFIED')) {
+  if (
+    code.includes('NOT_VERIFIED') ||
+    code.includes('UNVERIFIED') ||
+    code.includes('INACTIVE') ||
+    (error.status === 403 &&
+      /not verified|inactive|email/i.test(error.message))
+  ) {
     return 'unverified';
   }
 
