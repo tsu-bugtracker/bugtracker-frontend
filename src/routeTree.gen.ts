@@ -10,33 +10,173 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedProjectsIndexRouteImport } from './routes/_authenticated/projects/index'
+import { Route as AuthenticatedProjectsProjectIdBugsIndexRouteImport } from './routes/_authenticated/projects/$projectId/bugs/index'
+import { Route as AuthenticatedProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/projects/$projectId/members/index'
+import { Route as AuthenticatedProjectsProjectIdReleasesIndexRouteImport } from './routes/_authenticated/projects/$projectId/releases/index'
+import { Route as AuthenticatedProjectsProjectIdReportsIndexRouteImport } from './routes/_authenticated/projects/$projectId/reports/index'
+import { Route as AuthenticatedProjectsProjectIdSettingsIndexRouteImport } from './routes/_authenticated/projects/$projectId/settings/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedNotificationsRoute =
+  AuthenticatedNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProjectsIndexRoute =
+  AuthenticatedProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsProjectIdBugsIndexRoute =
+  AuthenticatedProjectsProjectIdBugsIndexRouteImport.update({
+    id: '/projects/$projectId/bugs/',
+    path: '/projects/$projectId/bugs/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsProjectIdMembersIndexRoute =
+  AuthenticatedProjectsProjectIdMembersIndexRouteImport.update({
+    id: '/projects/$projectId/members/',
+    path: '/projects/$projectId/members/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsProjectIdReleasesIndexRoute =
+  AuthenticatedProjectsProjectIdReleasesIndexRouteImport.update({
+    id: '/projects/$projectId/releases/',
+    path: '/projects/$projectId/releases/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsProjectIdReportsIndexRoute =
+  AuthenticatedProjectsProjectIdReportsIndexRouteImport.update({
+    id: '/projects/$projectId/reports/',
+    path: '/projects/$projectId/reports/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsProjectIdSettingsIndexRoute =
+  AuthenticatedProjectsProjectIdSettingsIndexRouteImport.update({
+    id: '/projects/$projectId/settings/',
+    path: '/projects/$projectId/settings/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/projects/': typeof AuthenticatedProjectsIndexRoute
+  '/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
+  '/projects/$projectId/members/': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
+  '/projects/$projectId/releases/': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
+  '/projects/$projectId/reports/': typeof AuthenticatedProjectsProjectIdReportsIndexRoute
+  '/projects/$projectId/settings/': typeof AuthenticatedProjectsProjectIdSettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/notifications': typeof AuthenticatedNotificationsRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/projects': typeof AuthenticatedProjectsIndexRoute
+  '/projects/$projectId/bugs': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
+  '/projects/$projectId/members': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
+  '/projects/$projectId/releases': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
+  '/projects/$projectId/reports': typeof AuthenticatedProjectsProjectIdReportsIndexRoute
+  '/projects/$projectId/settings': typeof AuthenticatedProjectsProjectIdSettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
+  '/_authenticated/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
+  '/_authenticated/projects/$projectId/members/': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
+  '/_authenticated/projects/$projectId/releases/': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
+  '/_authenticated/projects/$projectId/reports/': typeof AuthenticatedProjectsProjectIdReportsIndexRoute
+  '/_authenticated/projects/$projectId/settings/': typeof AuthenticatedProjectsProjectIdSettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/notifications'
+    | '/profile'
+    | '/admin/'
+    | '/projects/'
+    | '/projects/$projectId/bugs/'
+    | '/projects/$projectId/members/'
+    | '/projects/$projectId/releases/'
+    | '/projects/$projectId/reports/'
+    | '/projects/$projectId/settings/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/notifications'
+    | '/profile'
+    | '/admin'
+    | '/projects'
+    | '/projects/$projectId/bugs'
+    | '/projects/$projectId/members'
+    | '/projects/$projectId/releases'
+    | '/projects/$projectId/reports'
+    | '/projects/$projectId/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/_authenticated/notifications'
+    | '/_authenticated/profile'
+    | '/_authenticated/admin/'
+    | '/_authenticated/projects/'
+    | '/_authenticated/projects/$projectId/bugs/'
+    | '/_authenticated/projects/$projectId/members/'
+    | '/_authenticated/projects/$projectId/releases/'
+    | '/_authenticated/projects/$projectId/reports/'
+    | '/_authenticated/projects/$projectId/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +188,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/notifications': {
+      id: '/_authenticated/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AuthenticatedNotificationsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/': {
+      id: '/_authenticated/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof AuthenticatedProjectsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/$projectId/bugs/': {
+      id: '/_authenticated/projects/$projectId/bugs/'
+      path: '/projects/$projectId/bugs'
+      fullPath: '/projects/$projectId/bugs/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdBugsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/$projectId/members/': {
+      id: '/_authenticated/projects/$projectId/members/'
+      path: '/projects/$projectId/members'
+      fullPath: '/projects/$projectId/members/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdMembersIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/$projectId/releases/': {
+      id: '/_authenticated/projects/$projectId/releases/'
+      path: '/projects/$projectId/releases'
+      fullPath: '/projects/$projectId/releases/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdReleasesIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/$projectId/reports/': {
+      id: '/_authenticated/projects/$projectId/reports/'
+      path: '/projects/$projectId/reports'
+      fullPath: '/projects/$projectId/reports/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects/$projectId/settings/': {
+      id: '/_authenticated/projects/$projectId/settings/'
+      path: '/projects/$projectId/settings'
+      fullPath: '/projects/$projectId/settings/'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdSettingsIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedProjectsIndexRoute: typeof AuthenticatedProjectsIndexRoute
+  AuthenticatedProjectsProjectIdBugsIndexRoute: typeof AuthenticatedProjectsProjectIdBugsIndexRoute
+  AuthenticatedProjectsProjectIdMembersIndexRoute: typeof AuthenticatedProjectsProjectIdMembersIndexRoute
+  AuthenticatedProjectsProjectIdReleasesIndexRoute: typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
+  AuthenticatedProjectsProjectIdReportsIndexRoute: typeof AuthenticatedProjectsProjectIdReportsIndexRoute
+  AuthenticatedProjectsProjectIdSettingsIndexRoute: typeof AuthenticatedProjectsProjectIdSettingsIndexRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedProjectsIndexRoute: AuthenticatedProjectsIndexRoute,
+  AuthenticatedProjectsProjectIdBugsIndexRoute:
+    AuthenticatedProjectsProjectIdBugsIndexRoute,
+  AuthenticatedProjectsProjectIdMembersIndexRoute:
+    AuthenticatedProjectsProjectIdMembersIndexRoute,
+  AuthenticatedProjectsProjectIdReleasesIndexRoute:
+    AuthenticatedProjectsProjectIdReleasesIndexRoute,
+  AuthenticatedProjectsProjectIdReportsIndexRoute:
+    AuthenticatedProjectsProjectIdReportsIndexRoute,
+  AuthenticatedProjectsProjectIdSettingsIndexRoute:
+    AuthenticatedProjectsProjectIdSettingsIndexRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
