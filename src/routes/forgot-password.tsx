@@ -84,6 +84,13 @@ function ForgotPasswordPage() {
     );
   };
 
+  const handleChangeEmail = () => {
+    setSentEmail(null);
+    countdown.stop();
+    requestMutation.reset();
+    form.clearErrors();
+  };
+
   const errorAlert = rateLimited ? (
     <EmailLimitAlert />
   ) : apiError ? (
@@ -100,10 +107,10 @@ function ForgotPasswordPage() {
           <div className="mx-auto mb-2 flex size-11 items-center justify-center rounded-full bg-blue-50 text-blue-600">
             <MailCheck className="size-5" />
           </div>
-          <CardTitle className="text-xl">Письмо для сброса отправлено</CardTitle>
+          <CardTitle className="text-xl">Проверьте почту</CardTitle>
           <CardDescription>
-            Отправили ссылку для сброса пароля на {sentEmail}. Проверьте
-            входящие и папку «Спам».
+            Отправили ссылку для сброса пароля на {sentEmail}. Она действует 1
+            час.
           </CardDescription>
         </CardHeader>
 
@@ -129,9 +136,19 @@ function ForgotPasswordPage() {
             Повторная отправка — раз в 60 секунд.
           </p>
 
-          <Button asChild variant="outline" className="w-full">
-            <Link to="/login">Назад ко входу</Link>
-          </Button>
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              type="button"
+              variant="link"
+              className="px-0"
+              onClick={handleChangeEmail}
+            >
+              Изменить e-mail
+            </Button>
+            <Button asChild variant="link" className="px-0">
+              <Link to="/login">Назад ко входу</Link>
+            </Button>
+          </div>
         </CardContent>
       </AuthCardLayout>
     );

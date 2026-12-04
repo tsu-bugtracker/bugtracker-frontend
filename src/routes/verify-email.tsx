@@ -156,14 +156,15 @@ function VerifyEmailPage() {
             <CheckCircle2 className="size-5" />
           </StatusIcon>
           <CardTitle className="text-xl">E-mail подтверждён</CardTitle>
-          <CardDescription>
-            Адрес успешно подтверждён. Теперь можно войти в аккаунт.
-          </CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="space-y-4">
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            Аккаунт активирован. Теперь можно войти и присоединиться к команде.
+          </div>
+
           <Button asChild size="lg" className="w-full">
-            <Link to="/login">Войти</Link>
+            <Link to="/login">Перейти ко входу</Link>
           </Button>
         </CardContent>
       </AuthCardLayout>
@@ -254,15 +255,16 @@ function InvalidVerifyLink({
         <StatusIcon tone="warning">
           <AlertTriangle className="size-5" />
         </StatusIcon>
-        <CardTitle className="text-xl">
-          Ссылка активации истекла или недействительна
-        </CardTitle>
-        <CardDescription>
-          Укажите e-mail — отправим новую ссылку для подтверждения.
-        </CardDescription>
+        <CardTitle className="text-xl">Ссылка истекла</CardTitle>
+        <CardDescription>Аккаунт ещё не активирован.</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Срок действия ссылки — 24 часа. Отправьте новую, чтобы завершить
+          регистрацию.
+        </div>
+
         {rateLimited && <EmailLimitAlert />}
 
         {!rateLimited && errorMessage && (
