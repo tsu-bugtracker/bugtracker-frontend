@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
@@ -74,6 +75,7 @@ const NAV_ITEMS: Array<{
 
 export function AppShell({ children, profile, projectId }: AppShellProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const pathname = useLocation({ select: (location) => location.pathname });
   const clearAuth = useAuthStore((state) => state.clearAuth);
   const refreshToken = useAuthStore((state) => state.refreshToken);
@@ -141,6 +143,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
       {
         onSettled: () => {
           clearAuth();
+          queryClient.clear();
           navigate({ to: '/login' });
         },
       },
