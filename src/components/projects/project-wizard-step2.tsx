@@ -286,7 +286,7 @@ export function ProjectWizardStep2({
 
               <Button
                 type="submit"
-                className="sm:mt-[22px] sm:shrink-0"
+                className="sm:mt-5.5 sm:shrink-0"
                 disabled={addMember.isPending}
               >
                 {addMember.isPending ? (
