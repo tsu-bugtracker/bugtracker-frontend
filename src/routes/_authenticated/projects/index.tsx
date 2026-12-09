@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Folder, FolderPlus, Plus, Search } from 'lucide-react';
+import { useGetCurrentProfile } from '@/api/generated/profile/profile';
 import { useListProjects } from '@/api/generated/projects/projects';
 import type { ProjectSummaryDto } from '@/api/generated/model';
 import { Badge } from '@/components/ui/badge';
@@ -41,6 +42,9 @@ function ProjectsPage() {
 
     return () => window.clearTimeout(timeoutId);
   }, [search]);
+
+  const { data: profile } = useGetCurrentProfile();
+  const canCreateProjects = profile?.canCreateProjects !== false;
 
   const { data, isPending } = useListProjects({
     search: debouncedSearch || undefined,
@@ -86,12 +90,14 @@ function ProjectsPage() {
             </p>
           </div>
 
-          <Button asChild className="shrink-0 gap-2">
-            <Link to="/projects/new">
-              <Plus className="size-4" />
-              Создать проект
-            </Link>
-          </Button>
+          {canCreateProjects && (
+            <Button asChild className="shrink-0 gap-2">
+              <Link to="/projects/new">
+                <Plus className="size-4" />
+                Создать проект
+              </Link>
+            </Button>
+          )}
         </header>
 
         <div className="relative w-full max-w-md">
@@ -112,7 +118,7 @@ function ProjectsPage() {
         {isPending ? (
           <ProjectsSkeleton />
         ) : totalElements === 0 && !hasSearch ? (
-          <EmptyProjects />
+          <EmptyProjects canCreateProjects={canCreateProjects} />
         ) : items.length === 0 && hasSearch ? (
           <NoSearchResults onReset={handleResetSearch} />
         ) : (
@@ -249,7 +255,7 @@ function ProjectsSkeleton() {
   );
 }
 
-function EmptyProjects() {
+function EmptyProjects({ canCreateProjects }: { canCreateProjects: boolean }) {
   return (
     <Card className="items-center gap-4 px-6 py-16 text-center">
       <span className="flex size-16 items-center justify-center rounded-full bg-blue-50 text-blue-600">
@@ -259,16 +265,20 @@ function EmptyProjects() {
       <div className="space-y-1">
         <h2 className="text-lg font-semibold">Пока нет проектов</h2>
         <p className="max-w-md text-sm text-muted-foreground">
-          Создайте первый проект, чтобы собрать команду и завести баги.
+          {canCreateProjects
+            ? 'Создайте первый проект, чтобы собрать команду и завести баги.'
+            : 'Дождитесь приглашения в проект или обратитесь к администратору для получения права создания проектов.'}
         </p>
       </div>
 
-      <Button asChild className="gap-2">
-        <Link to="/projects/new">
-          <Plus className="size-4" />
-          Создать первый проект
-        </Link>
-      </Button>
+      {canCreateProjects && (
+        <Button asChild className="gap-2">
+          <Link to="/projects/new">
+            <Plus className="size-4" />
+            Создать первый проект
+          </Link>
+        </Button>
+      )}
     </Card>
   );
 }
