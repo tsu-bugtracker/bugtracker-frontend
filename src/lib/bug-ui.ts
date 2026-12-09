@@ -318,3 +318,15 @@ export async function downloadAttachmentBlob(
   link.remove();
   URL.revokeObjectURL(url);
 }
+
+export function getDaysSince(value?: string | null): number | null {
+  if (!value) {
+    return null;
+  }
+  const timestamp = new Date(value).getTime();
+  if (Number.isNaN(timestamp)) {
+    return null;
+  }
+  const diffMs = Date.now() - timestamp;
+  return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+}
