@@ -21,6 +21,7 @@ import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authen
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedProjectsIndexRouteImport } from './routes/_authenticated/projects/index'
+import { Route as AuthenticatedProjectsNewRouteImport } from './routes/_authenticated/projects/new'
 import { Route as AuthenticatedProjectsProjectIdBugsIndexRouteImport } from './routes/_authenticated/projects/$projectId/bugs/index'
 import { Route as AuthenticatedProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/projects/$projectId/members/index'
 import { Route as AuthenticatedProjectsProjectIdReleasesIndexRouteImport } from './routes/_authenticated/projects/$projectId/releases/index'
@@ -88,6 +89,12 @@ const AuthenticatedProjectsIndexRoute =
     path: '/projects/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProjectsNewRoute =
+  AuthenticatedProjectsNewRouteImport.update({
+    id: '/projects/new',
+    path: '/projects/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedProjectsProjectIdBugsIndexRoute =
   AuthenticatedProjectsProjectIdBugsIndexRouteImport.update({
     id: '/projects/$projectId/bugs/',
@@ -129,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/verify-email': typeof VerifyEmailRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/projects/': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
@@ -147,6 +155,7 @@ export interface FileRoutesByTo {
   '/verify-email': typeof VerifyEmailRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
   '/profile': typeof AuthenticatedProfileRoute
+  '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/projects': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId/bugs': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
@@ -167,6 +176,7 @@ export interface FileRoutesById {
   '/verify-email': typeof VerifyEmailRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/projects/new': typeof AuthenticatedProjectsNewRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
   '/_authenticated/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/notifications'
     | '/profile'
+    | '/projects/new'
     | '/admin/'
     | '/projects/'
     | '/projects/$projectId/bugs/'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/notifications'
     | '/profile'
+    | '/projects/new'
     | '/admin'
     | '/projects'
     | '/projects/$projectId/bugs'
@@ -224,6 +236,7 @@ export interface FileRouteTypes {
     | '/verify-email'
     | '/_authenticated/notifications'
     | '/_authenticated/profile'
+    | '/_authenticated/projects/new'
     | '/_authenticated/admin/'
     | '/_authenticated/projects/'
     | '/_authenticated/projects/$projectId/bugs/'
@@ -330,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/projects/new': {
+      id: '/_authenticated/projects/new'
+      path: '/projects/new'
+      fullPath: '/projects/new'
+      preLoaderRoute: typeof AuthenticatedProjectsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/projects/$projectId/bugs/': {
       id: '/_authenticated/projects/$projectId/bugs/'
       path: '/projects/$projectId/bugs'
@@ -371,6 +391,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteChildren {
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedProjectsNewRoute: typeof AuthenticatedProjectsNewRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedProjectsIndexRoute: typeof AuthenticatedProjectsIndexRoute
   AuthenticatedProjectsProjectIdBugsIndexRoute: typeof AuthenticatedProjectsProjectIdBugsIndexRoute
@@ -383,6 +404,7 @@ interface AuthenticatedRouteChildren {
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedProjectsNewRoute: AuthenticatedProjectsNewRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedProjectsIndexRoute: AuthenticatedProjectsIndexRoute,
   AuthenticatedProjectsProjectIdBugsIndexRoute:

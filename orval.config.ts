@@ -3,7 +3,7 @@ import { defineConfig } from 'orval';
 export default defineConfig({
   bugtracker: {
     input: {
-      target: 'https://api.bugtracker.orexi4.ru/v3/api-docs',
+      target: 'https://bugtracker.orexi4.ru/v3/api-docs',
     },
     output: {
       mode: 'tags-split',

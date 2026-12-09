@@ -2,7 +2,7 @@ import axios, { type AxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/store/auth-store';
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'https://api.bugtracker.orexi4.ru';
+  import.meta.env.VITE_API_BASE_URL || 'https://bugtracker.orexi4.ru';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
