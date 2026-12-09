@@ -211,7 +211,7 @@ export function BugLinksCard({
               </Alert>
             )}
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>Тип связи</Label>
               <Select
                 value={linkType}

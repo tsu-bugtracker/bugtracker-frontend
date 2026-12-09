@@ -386,7 +386,9 @@ function BugDetailsPage() {
 
                 <BugAttachmentsCard
                   bugId={bugId}
-                  attachments={attachmentsQuery.data ?? []}
+                  attachments={(attachmentsQuery.data ?? []).filter(
+                    (item) => !item.commentId,
+                  )}
                   isLoading={attachmentsQuery.isPending}
                   canUpload={canCollaborate}
                   canDeleteAttachment={canDeleteAttachment}

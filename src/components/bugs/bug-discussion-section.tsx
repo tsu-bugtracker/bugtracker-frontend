@@ -268,7 +268,7 @@ export function BugDiscussionSection({
                         {getUserInitials(comment.author)}
                       </span>
                       <div className="min-w-0 flex-1 space-y-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex min-h-5 flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-2 text-xs">
                             <span className="font-semibold text-foreground">
                               {formatShortName(comment.author)}
@@ -284,12 +284,13 @@ export function BugDiscussionSection({
                           </div>
 
                           {(canEdit || canDelete) && !isEditingThis && (
-                            <div className="flex items-center gap-1">
+                            <div className="-my-1 flex items-center gap-1">
                               {canEdit && comment.id && (
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="icon-sm"
+                                  className="size-6"
                                   onClick={() => {
                                     setEditingId(comment.id ?? null);
                                     setEditingText(comment.text ?? '');
@@ -304,6 +305,7 @@ export function BugDiscussionSection({
                                   type="button"
                                   variant="ghost"
                                   size="icon-sm"
+                                  className="size-6"
                                   disabled={deleteCommentMutation.isPending}
                                   onClick={() =>
                                     handleDeleteComment(comment.id as string)
@@ -390,7 +392,7 @@ export function BugDiscussionSection({
                 onSubmit={handleCreateComment}
                 className="space-y-3 border-t pt-4"
               >
-                <div className="space-y-1.5">
+                <div className="space-y-2">
                   <Label htmlFor="bug-comment-input">Комментарий</Label>
                   <Textarea
                     id="bug-comment-input"

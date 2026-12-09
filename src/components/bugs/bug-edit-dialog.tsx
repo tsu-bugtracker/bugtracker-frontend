@@ -249,7 +249,7 @@ export function BugEditDialog({
             </Alert>
           )}
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="edit-bug-title">Заголовок</Label>
             <Input
               id="edit-bug-title"
@@ -261,7 +261,7 @@ export function BugEditDialog({
             )}
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <Label htmlFor="edit-bug-description">Описание</Label>
             <Textarea
               id="edit-bug-description"
@@ -317,7 +317,7 @@ export function BugEditDialog({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px]">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="edit-bug-expected">Ожидаемый результат</Label>
               <Textarea
                 id="edit-bug-expected"
@@ -325,7 +325,7 @@ export function BugEditDialog({
                 {...register('expectedResult')}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="edit-bug-actual">Фактический результат</Label>
               <Textarea
                 id="edit-bug-actual"
@@ -336,7 +336,7 @@ export function BugEditDialog({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px]">
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="edit-bug-env">Окружение</Label>
               <Input
                 id="edit-bug-env"
@@ -344,7 +344,7 @@ export function BugEditDialog({
                 {...register('environment')}
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label>Компонент</Label>
               <Select
                 value={componentValue}

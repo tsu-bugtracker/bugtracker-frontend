@@ -231,7 +231,7 @@ export function BugCommitsCard({
                 <AlertDescription>{serverError}</AlertDescription>
               </Alert>
             )}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="commit-hash-input">Хэш коммита</Label>
               <Input
                 id="commit-hash-input"
@@ -240,7 +240,7 @@ export function BugCommitsCard({
                 placeholder="15f3a2c..."
               />
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <Label htmlFor="mr-url-input">Ссылка на Merge Request</Label>
               <Input
                 id="mr-url-input"
