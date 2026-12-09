@@ -56,6 +56,7 @@ interface BugDiscussionSectionProps {
   currentUserId?: string;
   role?: ProjectDetailsDtoMyRole | null;
   isArchived: boolean;
+  isClosed?: boolean;
 }
 
 export function BugDiscussionSection({
@@ -74,6 +75,7 @@ export function BugDiscussionSection({
   currentUserId,
   role,
   isArchived,
+  isClosed = false,
 }: BugDiscussionSectionProps) {
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -90,7 +92,8 @@ export function BugDiscussionSection({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
 
-  const canComment = !isArchived && Boolean(role) && role !== 'OBSERVER';
+  const canComment =
+    !isArchived && !isClosed && Boolean(role) && role !== 'OBSERVER';
 
   const handleAttachFiles = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files ?? []);
@@ -454,6 +457,11 @@ export function BugDiscussionSection({
             ) : isArchived ? (
               <p className="border-t pt-3 text-xs text-muted-foreground">
                 Проект в архиве: новые комментарии недоступны.
+              </p>
+            ) : isClosed ? (
+              <p className="border-t pt-3 text-xs text-muted-foreground">
+                Обсуждение закрыто — баг закрыт. Для новых сведений переоткройте
+                баг или создайте связанный.
               </p>
             ) : (
               <p className="border-t pt-3 text-xs text-muted-foreground">

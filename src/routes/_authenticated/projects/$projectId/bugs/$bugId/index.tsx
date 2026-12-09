@@ -17,12 +17,18 @@ import {
   useListSubscriptions,
 } from '@/api/generated/notifications/notifications';
 import { useGetCurrentProfile } from '@/api/generated/profile/profile';
-import { useGetProject } from '@/api/generated/projects/projects';
+import { useGetMyTasks } from '@/api/generated/planning/planning';
+import {
+  useGetProject,
+  useListTeam,
+} from '@/api/generated/projects/projects';
 import { BugAttachmentsCard } from '@/components/bugs/bug-attachments-card';
+import { BugClarifyCard } from '@/components/bugs/bug-clarify-card';
 import { BugCommitsCard } from '@/components/bugs/bug-commits-card';
 import { BugDiscussionSection } from '@/components/bugs/bug-discussion-section';
 import { BugEditDialog } from '@/components/bugs/bug-edit-dialog';
 import { BugLinksCard } from '@/components/bugs/bug-links-card';
+import { BugReopenCard } from '@/components/bugs/bug-reopen-card';
 import { BugSidebar } from '@/components/bugs/bug-sidebar';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -43,7 +49,7 @@ import { cn } from '@/lib/utils';
 type BugTab = 'discussion' | 'history';
 
 export const Route = createFileRoute(
-  '/_authenticated/projects/$projectId/bugs/$bugId',
+  '/_authenticated/projects/$projectId/bugs/$bugId/',
 )({
   validateSearch: (search: Record<string, unknown>): { tab?: BugTab } => {
     return search.tab === 'history' ? { tab: 'history' } : {};
@@ -70,6 +76,7 @@ function BugDetailsPage() {
   const activeTab: BugTab = tab === 'history' ? 'history' : 'discussion';
   const [historyPage, setHistoryPage] = useState(0);
   const [editOpen, setEditOpen] = useState(false);
+  const [reopenOpen, setReopenOpen] = useState(false);
 
   const projectQuery = useGetProject(projectId);
   const bugQuery = useGetBug(bugId);
@@ -87,6 +94,27 @@ function BugDetailsPage() {
   const bug = bugQuery.data;
   const role = project?.myRole;
   const isArchived = project?.status === 'ARCHIVED';
+
+  const myTasksQuery = useGetMyTasks(
+    { projectId, size: 100 },
+    {
+      query: {
+        enabled: role === 'DEVELOPER' && !isArchived,
+      },
+    },
+  );
+  const membersQuery = useListTeam(projectId, {
+    query: {
+      enabled: role === 'TEAM_LEAD' && !isArchived,
+    },
+  });
+
+  const overdueMyTasksCount = (myTasksQuery.data?.items ?? []).filter(
+    (item) => item.overdue,
+  ).length;
+  const developers = (membersQuery.data?.members ?? []).filter(
+    (member) => member.role === 'DEVELOPER' && member.status === 'ACTIVE',
+  );
 
   const bugSubscription = (subscriptionsQuery.data ?? []).find(
     (item) => item.targetType === 'BUG' && item.targetId === bugId,
@@ -315,6 +343,21 @@ function BugDetailsPage() {
                 </AlertDescription>
               </Alert>
             )}
+
+            {!isArchived &&
+              role === 'DEVELOPER' &&
+              bug.status !== 'CLOSED' &&
+              bug.assignee?.id &&
+              bug.assignee.id !== currentUserId && (
+                <Alert className="border-red-200 bg-red-50 text-red-900">
+                  <Info className="size-4 text-red-600" />
+                  <AlertDescription className="text-red-900">
+                    Баг уже занят: ответственный —{' '}
+                    {formatShortName(bug.assignee)}. Взять этот баг нельзя, но
+                    можно подписаться и следить за изменениями.
+                  </AlertDescription>
+                </Alert>
+              )}
           </div>
         )}
         </div>
@@ -409,6 +452,34 @@ function BugDetailsPage() {
               </>
             )}
 
+            {activeTab === 'discussion' &&
+              !isArchived &&
+              role === 'TESTER' &&
+              bug.status === 'NEEDS_INFO' && (
+                <BugClarifyCard
+                  bug={bug}
+                  projectId={projectId}
+                  latestQuestion={
+                    (commentsQuery.data?.items ?? [])[
+                      (commentsQuery.data?.items ?? []).length - 1
+                    ]
+                  }
+                />
+              )}
+
+            {activeTab === 'discussion' &&
+              !isArchived &&
+              role === 'TESTER' &&
+              bug.status === 'CLOSED' &&
+              reopenOpen && (
+                <BugReopenCard
+                  bug={bug}
+                  projectId={projectId}
+                  onCancel={() => setReopenOpen(false)}
+                  onSuccess={() => setReopenOpen(false)}
+                />
+              )}
+
             <BugDiscussionSection
               bugId={bugId}
               activeTab={activeTab}
@@ -427,12 +498,15 @@ function BugDetailsPage() {
               currentUserId={currentUserId}
               role={role}
               isArchived={isArchived}
+              isClosed={bug.status === 'CLOSED'}
             />
           </div>
 
           <BugSidebar
             bug={bug}
+            projectId={projectId}
             role={role}
+            currentUserId={currentUserId}
             isArchived={isArchived}
             activeTab={activeTab}
             subscription={bugSubscription}
@@ -440,8 +514,12 @@ function BugDetailsPage() {
               createSubscriptionMutation.isPending ||
               deleteSubscriptionMutation.isPending
             }
+            overdueMyTasksCount={overdueMyTasksCount}
+            developers={developers}
+            reopenOpen={reopenOpen}
             onToggleSubscription={handleToggleSubscription}
             onOpenEdit={() => setEditOpen(true)}
+            onOpenReopen={() => setReopenOpen(true)}
           />
         </div>
       </div>
