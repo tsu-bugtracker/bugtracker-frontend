@@ -56,11 +56,31 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
+interface RegisterSearch {
+  email?: string;
+  invitationToken?: string;
+}
+
 export const Route = createFileRoute('/register')({
+  validateSearch: (search: Record<string, unknown>): RegisterSearch => ({
+    email:
+      typeof search.email === 'string' && search.email.trim().length > 0
+        ? search.email.trim()
+        : undefined,
+    invitationToken:
+      typeof search.invitationToken === 'string' &&
+      search.invitationToken.trim().length > 0
+        ? search.invitationToken.trim()
+        : undefined,
+  }),
   component: RegisterPage,
 });
 
 function isEmailAlreadyRegistered(error: ParsedApiError): boolean {
+  if (/invitation|приглаш/i.test(error.message)) {
+    return false;
+  }
+
   if (error.status === 409) {
     return true;
   }
@@ -78,6 +98,7 @@ function isEmailAlreadyRegistered(error: ParsedApiError): boolean {
 }
 
 function RegisterPage() {
+  const { email: initialEmail, invitationToken } = Route.useSearch();
   const navigate = useNavigate();
   const registerMutation = useRegister();
   const [showPassword, setShowPassword] = useState(false);
@@ -87,7 +108,7 @@ function RegisterPage() {
     resolver: zodResolver(registerSchema),
     defaultValues: {
       fullName: '',
-      email: '',
+      email: initialEmail ?? '',
       password: '',
       acceptTerms: false,
     },
@@ -111,6 +132,7 @@ function RegisterPage() {
           fullName: values.fullName,
           email: values.email,
           password: values.password,
+          invitationToken: invitationToken || undefined,
         },
       });
       await navigate({
@@ -275,13 +297,11 @@ function RegisterPage() {
                     }
                     onBlur={field.onBlur}
                     className="mt-0.5"
-                    aria-invalid={Boolean(
-                      form.formState.errors.acceptTerms,
-                    )}
+                    aria-invalid={Boolean(form.formState.errors.acceptTerms)}
                   />
                 )}
               />
-              <div className="text-sm font-normal leading-snug">
+              <div className="text-sm leading-snug font-normal">
                 <Label htmlFor="acceptTerms" className="inline font-normal">
                   Я принимаю
                 </Label>{' '}
@@ -311,8 +331,8 @@ function RegisterPage() {
               </DialogHeader>
               <div className="space-y-3 text-sm text-muted-foreground">
                 <p>
-                  BugTrack — рабочее пространство команды для учёта багов,
-                  задач и релизов.
+                  BugTrack — рабочее пространство команды для учёта багов, задач
+                  и релизов.
                 </p>
                 <ul className="list-disc space-y-1.5 pl-5">
                   <li>
@@ -320,14 +340,13 @@ function RegisterPage() {
                     один аккаунт для работы.
                   </li>
                   <li>
-                    Описывайте баги корректно: не публикуйте чужие
-                    персональные данные, конфиденциальную информацию и
-                    вредоносный контент.
+                    Описывайте баги корректно: не публикуйте чужие персональные
+                    данные, конфиденциальную информацию и вредоносный контент.
                   </li>
                   <li>
                     Не передавайте доступ к аккаунту третьим лицам:
-                    ответственность за действия в системе несёт владелец
-                    учётной записи.
+                    ответственность за действия в системе несёт владелец учётной
+                    записи.
                   </li>
                   <li>
                     Администраторы проекта могут изменять роли и ограничивать

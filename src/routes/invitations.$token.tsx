@@ -237,7 +237,12 @@ function InvitationPage() {
                 <Link to="/login">Войти</Link>
               </Button>
               <Button asChild>
-                <Link to="/register">Регистрация</Link>
+                <Link
+                  to="/register"
+                  search={{ email: invitation.email, invitationToken: token }}
+                >
+                  Регистрация
+                </Link>
               </Button>
             </div>
           </div>
