@@ -18,7 +18,7 @@ function RootLayout() {
           <Outlet />
         </TooltipProvider>
       </div>
-      <Toaster richColors position="top-right" />
+      <Toaster richColors position="bottom-right" />
       {import.meta.env.DEV && (
         <>
           <TanStackRouterDevtools
