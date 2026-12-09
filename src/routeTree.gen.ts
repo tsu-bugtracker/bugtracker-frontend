@@ -27,6 +27,7 @@ import { Route as AuthenticatedProjectsProjectIdBugsIndexRouteImport } from './r
 import { Route as AuthenticatedProjectsProjectIdBugsNewRouteImport } from './routes/_authenticated/projects/$projectId/bugs/new'
 import { Route as AuthenticatedProjectsProjectIdMembersIndexRouteImport } from './routes/_authenticated/projects/$projectId/members/index'
 import { Route as AuthenticatedProjectsProjectIdReleasesIndexRouteImport } from './routes/_authenticated/projects/$projectId/releases/index'
+import { Route as AuthenticatedProjectsProjectIdReleasesReleaseIdRouteImport } from './routes/_authenticated/projects/$projectId/releases/$releaseId'
 import { Route as AuthenticatedProjectsProjectIdReportsIndexRouteImport } from './routes/_authenticated/projects/$projectId/reports/index'
 import { Route as AuthenticatedProjectsProjectIdSettingsIndexRouteImport } from './routes/_authenticated/projects/$projectId/settings/index'
 import { Route as AuthenticatedProjectsProjectIdBugsBugIdIndexRouteImport } from './routes/_authenticated/projects/$projectId/bugs/$bugId/index'
@@ -130,6 +131,12 @@ const AuthenticatedProjectsProjectIdReleasesIndexRoute =
     path: '/projects/$projectId/releases/',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProjectsProjectIdReleasesReleaseIdRoute =
+  AuthenticatedProjectsProjectIdReleasesReleaseIdRouteImport.update({
+    id: '/projects/$projectId/releases/$releaseId',
+    path: '/projects/$projectId/releases/$releaseId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedProjectsProjectIdReportsIndexRoute =
   AuthenticatedProjectsProjectIdReportsIndexRouteImport.update({
     id: '/projects/$projectId/reports/',
@@ -182,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/projects/': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId/bugs/new': typeof AuthenticatedProjectsProjectIdBugsNewRoute
+  '/projects/$projectId/releases/$releaseId': typeof AuthenticatedProjectsProjectIdReleasesReleaseIdRoute
   '/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
   '/projects/$projectId/members/': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
   '/projects/$projectId/releases/': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
@@ -207,6 +215,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/projects': typeof AuthenticatedProjectsIndexRoute
   '/projects/$projectId/bugs/new': typeof AuthenticatedProjectsProjectIdBugsNewRoute
+  '/projects/$projectId/releases/$releaseId': typeof AuthenticatedProjectsProjectIdReleasesReleaseIdRoute
   '/projects/$projectId/bugs': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
   '/projects/$projectId/members': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
   '/projects/$projectId/releases': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
@@ -234,6 +243,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/projects/': typeof AuthenticatedProjectsIndexRoute
   '/_authenticated/projects/$projectId/bugs/new': typeof AuthenticatedProjectsProjectIdBugsNewRoute
+  '/_authenticated/projects/$projectId/releases/$releaseId': typeof AuthenticatedProjectsProjectIdReleasesReleaseIdRoute
   '/_authenticated/projects/$projectId/bugs/': typeof AuthenticatedProjectsProjectIdBugsIndexRoute
   '/_authenticated/projects/$projectId/members/': typeof AuthenticatedProjectsProjectIdMembersIndexRoute
   '/_authenticated/projects/$projectId/releases/': typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/projects/'
     | '/projects/$projectId/bugs/new'
+    | '/projects/$projectId/releases/$releaseId'
     | '/projects/$projectId/bugs/'
     | '/projects/$projectId/members/'
     | '/projects/$projectId/releases/'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/projects'
     | '/projects/$projectId/bugs/new'
+    | '/projects/$projectId/releases/$releaseId'
     | '/projects/$projectId/bugs'
     | '/projects/$projectId/members'
     | '/projects/$projectId/releases'
@@ -312,6 +324,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/projects/'
     | '/_authenticated/projects/$projectId/bugs/new'
+    | '/_authenticated/projects/$projectId/releases/$releaseId'
     | '/_authenticated/projects/$projectId/bugs/'
     | '/_authenticated/projects/$projectId/members/'
     | '/_authenticated/projects/$projectId/releases/'
@@ -463,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProjectsProjectIdReleasesIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/projects/$projectId/releases/$releaseId': {
+      id: '/_authenticated/projects/$projectId/releases/$releaseId'
+      path: '/projects/$projectId/releases/$releaseId'
+      fullPath: '/projects/$projectId/releases/$releaseId'
+      preLoaderRoute: typeof AuthenticatedProjectsProjectIdReleasesReleaseIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/projects/$projectId/reports/': {
       id: '/_authenticated/projects/$projectId/reports/'
       path: '/projects/$projectId/reports'
@@ -515,6 +535,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedProjectsIndexRoute: typeof AuthenticatedProjectsIndexRoute
   AuthenticatedProjectsProjectIdBugsNewRoute: typeof AuthenticatedProjectsProjectIdBugsNewRoute
+  AuthenticatedProjectsProjectIdReleasesReleaseIdRoute: typeof AuthenticatedProjectsProjectIdReleasesReleaseIdRoute
   AuthenticatedProjectsProjectIdBugsIndexRoute: typeof AuthenticatedProjectsProjectIdBugsIndexRoute
   AuthenticatedProjectsProjectIdMembersIndexRoute: typeof AuthenticatedProjectsProjectIdMembersIndexRoute
   AuthenticatedProjectsProjectIdReleasesIndexRoute: typeof AuthenticatedProjectsProjectIdReleasesIndexRoute
@@ -534,6 +555,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedProjectsIndexRoute: AuthenticatedProjectsIndexRoute,
   AuthenticatedProjectsProjectIdBugsNewRoute:
     AuthenticatedProjectsProjectIdBugsNewRoute,
+  AuthenticatedProjectsProjectIdReleasesReleaseIdRoute:
+    AuthenticatedProjectsProjectIdReleasesReleaseIdRoute,
   AuthenticatedProjectsProjectIdBugsIndexRoute:
     AuthenticatedProjectsProjectIdBugsIndexRoute,
   AuthenticatedProjectsProjectIdMembersIndexRoute:
