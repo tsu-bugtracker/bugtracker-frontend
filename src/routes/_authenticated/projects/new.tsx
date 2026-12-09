@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
+import { useGetCurrentProfile } from '@/api/generated/profile/profile';
 import { useGetProject } from '@/api/generated/projects/projects';
 import { ProjectWizardStep1 } from '@/components/projects/project-wizard-step1';
 import { ProjectWizardStep2 } from '@/components/projects/project-wizard-step2';
@@ -42,7 +43,31 @@ export const Route = createFileRoute('/_authenticated/projects/new')({
 function NewProjectPage() {
   const { projectId } = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { data: profile } = useGetCurrentProfile();
   const [isCompleted, setIsCompleted] = useState(false);
+
+  if (!projectId && profile?.canCreateProjects === false) {
+    return (
+      <div className="p-6">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+          <Card>
+            <CardContent className="space-y-4 p-6">
+              <h1 className="text-lg font-semibold">
+                Создание проектов недоступно
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Дождитесь приглашения в проект или обратитесь к администратору
+                для получения права создания проектов.
+              </p>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/projects">К моим проектам</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   const isSuccess = Boolean(projectId) && isCompleted;
   const currentStep = projectId ? 2 : 1;
@@ -68,7 +93,9 @@ function NewProjectPage() {
               <h1 className="mt-1 text-2xl font-semibold tracking-tight">
                 Новый проект
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">{stepCaption}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {stepCaption}
+              </p>
             </div>
 
             <ol

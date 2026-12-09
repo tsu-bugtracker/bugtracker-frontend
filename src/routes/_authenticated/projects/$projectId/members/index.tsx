@@ -157,13 +157,17 @@ function MembersPage() {
               aria-label="Хлебные крошки"
               className="flex items-center gap-1.5 text-xs text-muted-foreground"
             >
-              <Link
-                to="/projects/$projectId/bugs"
-                params={{ projectId }}
-                className="hover:text-foreground"
-              >
-                {projectName}
-              </Link>
+              {isLoading ? (
+                <Skeleton className="h-3.5 w-24" />
+              ) : (
+                <Link
+                  to="/projects/$projectId/bugs"
+                  params={{ projectId }}
+                  className="hover:text-foreground"
+                >
+                  {projectName}
+                </Link>
+              )}
               <span>/</span>
               <span>Участники</span>
             </nav>
@@ -171,7 +175,11 @@ function MembersPage() {
             <h1 className="mt-1 text-2xl font-semibold tracking-tight">
               Участники
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
+            {isLoading ? (
+              <Skeleton className="mt-1.5 h-4 w-56" />
+            ) : (
+              <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
+            )}
           </div>
 
           {canManage && (
