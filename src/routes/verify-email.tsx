@@ -77,6 +77,8 @@ function VerifyEmailPage() {
   const { token, email: emailFromSearch } = Route.useSearch();
   const verifyMutation = useVerifyEmail();
   const resendMutation = useResendVerification();
+  // Prevent duplicate verification requests under React StrictMode:
+  // the email verification token is single-use.
   const startedRef = useRef(false);
   const countdown = useCountdown(0);
 
