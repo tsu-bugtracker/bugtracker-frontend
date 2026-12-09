@@ -438,10 +438,17 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                     key={bug.id ?? bug.key}
                     type="button"
                     onClick={() => {
-                      if (bug.projectId) {
-                        goToProject(bug.projectId);
-                      } else if (projectId) {
-                        goToProject(projectId);
+                      const targetProjectId = bug.projectId ?? projectId;
+                      if (targetProjectId && bug.id) {
+                        void navigate({
+                          to: '/projects/$projectId/bugs/$bugId',
+                          params: {
+                            projectId: targetProjectId,
+                            bugId: bug.id,
+                          },
+                        });
+                      } else if (targetProjectId) {
+                        goToProject(targetProjectId);
                       }
                       handleSearchOpenChange(false);
                     }}
