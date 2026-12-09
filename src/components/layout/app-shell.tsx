@@ -140,7 +140,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
   const handleSearchOpenChange = (open: boolean) => {
     setSearchOpen(open);
-    if (!open) {
+    if (open) {
       setSearchQuery('');
     }
   };
