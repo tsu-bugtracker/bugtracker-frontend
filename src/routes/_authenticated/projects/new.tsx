@@ -45,31 +45,32 @@ function NewProjectPage() {
   const [isCompleted, setIsCompleted] = useState(false);
 
   const isSuccess = Boolean(projectId) && isCompleted;
-  const currentStep = isSuccess ? TOTAL_STEPS : projectId ? 2 : 1;
-  const stepLabel = isSuccess
-    ? 'Проект готов'
-    : projectId
-      ? 'Участники и роли'
-      : 'Данные проекта';
-  const stepCaption = isSuccess
-    ? 'Проект готов'
-    : `Шаг ${currentStep} из ${TOTAL_STEPS} · ${stepLabel}`;
+  const currentStep = projectId ? 2 : 1;
+  const stepCaption = projectId
+    ? `Шаг 2 из ${TOTAL_STEPS} · Участники и роли`
+    : `Шаг 1 из ${TOTAL_STEPS} · Данные проекта`;
 
   return (
-    <div className="p-6">
+    <div
+      className={cn(
+        'p-6',
+        isSuccess &&
+          'flex min-h-[calc(100vh-3.5rem)] items-center justify-center',
+      )}
+    >
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-        <header className="flex flex-col gap-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              Рабочее пространство
-            </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight">
-              Новый проект
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">{stepCaption}</p>
-          </div>
+        {!isSuccess && (
+          <header className="flex flex-col gap-4">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Рабочее пространство
+              </p>
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight">
+                Новый проект
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">{stepCaption}</p>
+            </div>
 
-          {!isSuccess && (
             <ol
               className="flex flex-wrap items-center gap-2"
               aria-label="Шаги создания проекта"
@@ -98,8 +99,8 @@ function NewProjectPage() {
                 );
               })}
             </ol>
-          )}
-        </header>
+          </header>
+        )}
 
         {projectId && isSuccess ? (
           <ProjectWizardSuccessStep projectId={projectId} />
