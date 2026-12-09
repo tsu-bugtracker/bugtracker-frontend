@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import {
   Bell,
@@ -74,6 +75,7 @@ const NAV_ITEMS: Array<{
 
 export function AppShell({ children, profile, projectId }: AppShellProps) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const pathname = useLocation({ select: (location) => location.pathname });
   const clearAuth = useAuthStore((state) => state.clearAuth);
   const refreshToken = useAuthStore((state) => state.refreshToken);
@@ -141,6 +143,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
       {
         onSettled: () => {
           clearAuth();
+          queryClient.clear();
           navigate({ to: '/login' });
         },
       },
@@ -438,10 +441,17 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                     key={bug.id ?? bug.key}
                     type="button"
                     onClick={() => {
-                      if (bug.projectId) {
-                        goToProject(bug.projectId);
-                      } else if (projectId) {
-                        goToProject(projectId);
+                      const targetProjectId = bug.projectId ?? projectId;
+                      if (targetProjectId && bug.id) {
+                        void navigate({
+                          to: '/projects/$projectId/bugs/$bugId',
+                          params: {
+                            projectId: targetProjectId,
+                            bugId: bug.id,
+                          },
+                        });
+                      } else if (targetProjectId) {
+                        goToProject(targetProjectId);
                       }
                       handleSearchOpenChange(false);
                     }}
