@@ -42,6 +42,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
+import { Skeleton } from '@/components/ui/skeleton';
 import { ROLE_LABELS_RU } from '@/lib/permissions';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth-store';
@@ -80,10 +81,18 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const { data: project } = useGetProject(projectId ?? '', {
-    query: { enabled: Boolean(projectId) },
-  });
+  const { data: project, isPending: projectPending } = useGetProject(
+    projectId ?? '',
+    {
+      query: { enabled: Boolean(projectId) },
+    },
+  );
   const { data: projectsResponse } = useListProjects({ size: 20 });
+  const currentProjectSummary = projectsResponse?.items?.find(
+    (item) => item.id === projectId,
+  );
+  const openBugsCount = currentProjectSummary?.openBugsCount;
+  const resolvedProjectName = project?.name ?? currentProjectSummary?.name;
   const { data: notifications } = useListNotifications({
     unreadOnly: true,
     size: 1,
@@ -170,9 +179,13 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <LayoutGrid className="size-4 text-muted-foreground" />
-                    <span className="truncate">
-                      {project?.name ?? 'Проект'}
-                    </span>
+                    {projectPending && !resolvedProjectName ? (
+                      <Skeleton className="h-4 w-24" />
+                    ) : (
+                      <span className="truncate">
+                        {resolvedProjectName ?? 'Проект'}
+                      </span>
+                    )}
                   </span>
                   <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
                 </Button>
@@ -283,10 +296,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                   </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  variant="destructive"
-                  onSelect={handleLogout}
-                >
+                <DropdownMenuItem variant="destructive" onSelect={handleLogout}>
                   <LogOut className="size-4" />
                   Выйти
                 </DropdownMenuItem>
@@ -303,9 +313,13 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               <p className="text-[11px] font-semibold tracking-wide text-muted-foreground">
                 РАБОЧЕЕ ПРОСТРАНСТВО
               </p>
-              <p className="mt-1 truncate text-sm font-semibold">
-                {project?.name ?? 'Проект'}
-              </p>
+              {projectPending && !resolvedProjectName ? (
+                <Skeleton className="mt-1 h-5 w-36" />
+              ) : (
+                <p className="mt-1 truncate text-sm font-semibold">
+                  {resolvedProjectName ?? 'Проект'}
+                </p>
+              )}
             </div>
 
             <nav className="flex-1 space-y-1 p-3">
@@ -328,7 +342,13 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                     )}
                   >
                     <Icon className="size-4" />
-                    {item.label}
+                    <span>{item.label}</span>
+                    {item.to === '/projects/$projectId/bugs' &&
+                      typeof openBugsCount === 'number' && (
+                        <span className="ml-auto text-xs font-medium">
+                          {openBugsCount}
+                        </span>
+                      )}
                   </Link>
                 );
               })}
@@ -339,7 +359,9 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                 РОЛЬ В ПРОЕКТЕ
               </p>
               <div className="px-2">
-                {project?.myRole ? (
+                {projectPending ? (
+                  <Skeleton className="h-5 w-24 rounded-full" />
+                ) : project?.myRole ? (
                   <Badge variant="secondary">
                     {ROLE_LABELS_RU[project.myRole]}
                   </Badge>
@@ -385,9 +407,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={
-                projectId
-                  ? 'Поиск по ID и тексту'
-                  : 'Поиск по названию проекта'
+                projectId ? 'Поиск по ID и тексту' : 'Поиск по названию проекта'
               }
               className="h-9 border-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
             />
