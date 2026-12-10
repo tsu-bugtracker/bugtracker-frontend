@@ -43,7 +43,10 @@ import {
   formatShortDate,
   formatShortName,
 } from '@/lib/bug-ui';
-import { BUG_PRIORITY_LABELS_RU, BUG_STATUS_LABELS_RU } from '@/lib/permissions';
+import {
+  BUG_PRIORITY_LABELS_RU,
+  BUG_STATUS_LABELS_RU,
+} from '@/lib/permissions';
 
 interface BugSidebarProps {
   bug: BugDetailsDto;

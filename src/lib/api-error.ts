@@ -37,9 +37,7 @@ export function parseApiError(error: unknown): ParsedApiError {
       code,
       message:
         bodyMessage ||
-        (isNetworkError
-          ? NETWORK_MESSAGE
-          : error.message || DEFAULT_MESSAGE),
+        (isNetworkError ? NETWORK_MESSAGE : error.message || DEFAULT_MESSAGE),
       details,
       isNetworkOrServerError: isNetworkError || isServerError,
     };

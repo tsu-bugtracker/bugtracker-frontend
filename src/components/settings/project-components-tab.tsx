@@ -205,7 +205,9 @@ export function ProjectComponentsTab({
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                           <Input
                             value={editName}
-                            onChange={(event) => setEditName(event.target.value)}
+                            onChange={(event) =>
+                              setEditName(event.target.value)
+                            }
                           />
                           <Select
                             value={editOwnerId}
@@ -215,7 +217,9 @@ export function ProjectComponentsTab({
                               <SelectValue placeholder="Не выбран" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value={NO_OWNER}>Не выбран</SelectItem>
+                              <SelectItem value={NO_OWNER}>
+                                Не выбран
+                              </SelectItem>
                               {developers.map((member) =>
                                 member.user?.id ? (
                                   <SelectItem

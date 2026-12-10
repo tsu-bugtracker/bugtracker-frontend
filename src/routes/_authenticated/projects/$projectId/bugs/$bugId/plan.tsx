@@ -18,10 +18,7 @@ import {
   getGetProjectBacklogQueryKey,
   usePlanBugFix,
 } from '@/api/generated/planning/planning';
-import {
-  useGetProject,
-  useListTeam,
-} from '@/api/generated/projects/projects';
+import { useGetProject, useListTeam } from '@/api/generated/projects/projects';
 import { useListProjectReleases } from '@/api/generated/releases/releases';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -45,7 +42,10 @@ import {
   formatShortName,
   getDaysSince,
 } from '@/lib/bug-ui';
-import { BUG_PRIORITY_LABELS_RU, BUG_STATUS_LABELS_RU } from '@/lib/permissions';
+import {
+  BUG_PRIORITY_LABELS_RU,
+  BUG_STATUS_LABELS_RU,
+} from '@/lib/permissions';
 import { cn } from '@/lib/utils';
 
 export const Route = createFileRoute(
@@ -127,7 +127,9 @@ function BugPlanPage() {
     if (!bug) return;
     form.reset({
       priority:
-        bug.priority ?? bug.recommendedPriority ?? FixPlanRequestPriority.MEDIUM,
+        bug.priority ??
+        bug.recommendedPriority ??
+        FixPlanRequestPriority.MEDIUM,
       priorityChangeReason: bug.fixPlan?.priorityChangeReason ?? '',
       deadline: toDateInputValue(bug.deadline),
       assigneeId: bug.assignee?.id ?? 'none',
@@ -234,7 +236,8 @@ function BugPlanPage() {
     );
   }
 
-  const canPlan = !isArchived && role === 'TEAM_LEAD' && bug.status !== 'CLOSED';
+  const canPlan =
+    !isArchived && role === 'TEAM_LEAD' && bug.status !== 'CLOSED';
   const ageDays = getDaysSince(bug.createdAt);
 
   return (
@@ -303,10 +306,7 @@ function BugPlanPage() {
           </Alert>
         ) : (
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-            <form
-              onSubmit={form.handleSubmit(onSubmit)}
-              className="space-y-4"
-            >
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <Card className="gap-4 py-5">
                 <CardHeader>
                   <CardTitle className="text-base">

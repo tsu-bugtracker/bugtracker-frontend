@@ -29,10 +29,7 @@ import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Textarea } from '@/components/ui/textarea';
 import { parseApiError } from '@/lib/api-error';
-import {
-  BUG_PRIORITY_DOT_CLASS,
-  BUG_RESOLUTION_LABELS_RU,
-} from '@/lib/bug-ui';
+import { BUG_PRIORITY_DOT_CLASS, BUG_RESOLUTION_LABELS_RU } from '@/lib/bug-ui';
 import {
   BUG_PRIORITY_LABELS_RU,
   BUG_STATUS_LABELS_RU,
@@ -220,12 +217,10 @@ function ReleaseDetailsPage() {
 
   const openRiskBugs = useMemo(
     () =>
-      allBugs
-        .filter(isOpenRiskBug)
-        .map((bug) => ({
-          bug,
-          included: Boolean(bug.id && selectedBugIds.has(bug.id)),
-        })),
+      allBugs.filter(isOpenRiskBug).map((bug) => ({
+        bug,
+        included: Boolean(bug.id && selectedBugIds.has(bug.id)),
+      })),
     [allBugs, selectedBugIds],
   );
 

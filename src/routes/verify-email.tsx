@@ -30,10 +30,7 @@ import {
   useCountdown,
 } from '@/hooks/use-countdown';
 import { parseApiError } from '@/lib/api-error';
-import {
-  isAlreadyVerifiedError,
-  isRateLimitError,
-} from '@/lib/auth-errors';
+import { isAlreadyVerifiedError, isRateLimitError } from '@/lib/auth-errors';
 
 interface VerifyEmailSearch {
   token?: string;

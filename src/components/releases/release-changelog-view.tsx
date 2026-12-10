@@ -54,8 +54,7 @@ export function ReleaseChangelogView({
 
   const releaseNotesText = release.releaseNotes?.trim() ?? '';
   const bannerText =
-    releaseNotesText ||
-    'Релиз опубликован. Версия, дата и состав неизменяемы.';
+    releaseNotesText || 'Релиз опубликован. Версия, дата и состав неизменяемы.';
 
   const trimmedDescription = release.description?.trim() ?? '';
   const showDescription =
@@ -130,8 +129,8 @@ export function ReleaseChangelogView({
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b text-left text-xs font-medium text-muted-foreground">
-                        <th className="pb-3 pr-4">Баги</th>
-                        <th className="pb-3 pr-4">Изменения</th>
+                        <th className="pr-4 pb-3">Баги</th>
+                        <th className="pr-4 pb-3">Изменения</th>
                         <th className="pb-3 text-right">Результат</th>
                       </tr>
                     </thead>

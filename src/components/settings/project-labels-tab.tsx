@@ -213,7 +213,9 @@ export function ProjectLabelsTab({
                         <Button
                           type="button"
                           size="sm"
-                          onClick={() => label.id && void handleSaveEdit(label.id)}
+                          onClick={() =>
+                            label.id && void handleSaveEdit(label.id)
+                          }
                           disabled={updateLabel.isPending}
                         >
                           Сохранить
@@ -232,7 +234,9 @@ export function ProjectLabelsTab({
                         <div className="flex items-center gap-3">
                           <span
                             className="h-3.5 w-3.5 rounded-full border"
-                            style={{ backgroundColor: label.color ?? '#94a3b8' }}
+                            style={{
+                              backgroundColor: label.color ?? '#94a3b8',
+                            }}
                           />
                           <span className="text-sm font-medium">
                             {label.name}

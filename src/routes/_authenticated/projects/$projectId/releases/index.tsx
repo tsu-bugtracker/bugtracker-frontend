@@ -228,7 +228,9 @@ function ReleasesPage() {
                   <tbody className="divide-y">
                     {releases.map((release) => {
                       const status = release.status ?? 'PLANNED';
-                      const versionLabel = formatReleaseVersion(release.version);
+                      const versionLabel = formatReleaseVersion(
+                        release.version,
+                      );
                       const dateLabel = formatReleaseDate(
                         status === 'RELEASED'
                           ? (release.releasedAt ?? release.plannedDate)

@@ -190,7 +190,8 @@ function BugVerifyPage() {
     const nextErrors: { comment?: string; duplicateOfBugId?: string } = {};
 
     if (mode === 'return' && !comment.trim()) {
-      nextErrors.comment = 'Укажите комментарий и окружение проверки для возврата';
+      nextErrors.comment =
+        'Укажите комментарий и окружение проверки для возврата';
     }
     if (mode === 'close' && !comment.trim()) {
       nextErrors.comment = 'Укажите обоснование закрытия бага';
@@ -205,7 +206,11 @@ function BugVerifyPage() {
 
     if (nextErrors.comment || nextErrors.duplicateOfBugId) {
       setFieldErrors(nextErrors);
-      toast.error(nextErrors.comment ?? nextErrors.duplicateOfBugId ?? 'Проверьте заполнение формы');
+      toast.error(
+        nextErrors.comment ??
+          nextErrors.duplicateOfBugId ??
+          'Проверьте заполнение формы',
+      );
       return;
     }
     setFieldErrors({});
@@ -330,8 +335,7 @@ function BugVerifyPage() {
   }
 
   const isClosed = bug.status === 'CLOSED';
-  const isOwnFix =
-    Boolean(currentUserId) && bug.assignee?.id === currentUserId;
+  const isOwnFix = Boolean(currentUserId) && bug.assignee?.id === currentUserId;
   const canAccess = !isArchived && role === 'TESTER' && !isClosed;
   const bugAttachments = (attachmentsQuery.data ?? []).filter(
     (item) => !item.commentId,
@@ -681,7 +685,10 @@ function BugVerifyPage() {
                         onChange={(event) => {
                           setComment(event.target.value);
                           if (fieldErrors.comment) {
-                            setFieldErrors((prev) => ({ ...prev, comment: undefined }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              comment: undefined,
+                            }));
                           }
                         }}
                         placeholder="Укажите шаги, на которых дефект повторяется, сборку и браузер/ОС..."
@@ -788,7 +795,10 @@ function BugVerifyPage() {
                         onChange={(event) => {
                           setComment(event.target.value);
                           if (fieldErrors.comment) {
-                            setFieldErrors((prev) => ({ ...prev, comment: undefined }));
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              comment: undefined,
+                            }));
                           }
                         }}
                         placeholder="Опишите причину закрытия без исправления..."

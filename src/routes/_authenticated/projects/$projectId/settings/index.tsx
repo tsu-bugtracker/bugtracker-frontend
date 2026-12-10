@@ -134,7 +134,8 @@ function ProjectSettingsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Git-интеграция</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Подключение репозитория и синхронизация коммитов для «{projectName}».
+            Подключение репозитория и синхронизация коммитов для «{projectName}
+            ».
           </p>
         </div>
 
@@ -261,7 +262,9 @@ function ProjectSettingsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="settings-project-stack">Стек технологий</Label>
+                  <Label htmlFor="settings-project-stack">
+                    Стек технологий
+                  </Label>
                   <Input
                     id="settings-project-stack"
                     value={techStack}

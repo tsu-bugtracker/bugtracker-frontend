@@ -356,7 +356,7 @@ export function BugDiscussionSection({
                             </div>
                           </div>
                         ) : (
-                          <p className="whitespace-pre-wrap text-sm text-foreground">
+                          <p className="text-sm whitespace-pre-wrap text-foreground">
                             {comment.text}
                           </p>
                         )}

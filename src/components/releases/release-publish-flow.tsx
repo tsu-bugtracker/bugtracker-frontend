@@ -186,8 +186,8 @@ export function ReleasePublishFlow({
             </div>
 
             <p className="mt-5 max-w-md text-center text-base font-medium text-foreground">
-              Есть незакрытые баги уровня «Критический» / «Высокий». Для
-              выпуска подтвердите риск.
+              Есть незакрытые баги уровня «Критический» / «Высокий». Для выпуска
+              подтвердите риск.
             </p>
             <p className="mt-1.5 text-center text-sm text-muted-foreground">
               Без подтверждения выпуск недоступен. Выпуск не закроет эти баги.

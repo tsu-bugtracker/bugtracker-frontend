@@ -94,11 +94,10 @@ export function BugEditDialog({
   const [steps, setSteps] = useState<string[]>(() =>
     parseSteps(bug.stepsToReproduce),
   );
-  const [selectedLabelIds, setSelectedLabelIds] = useState<string[]>(
-    () =>
-      (bug.labels ?? [])
-        .map((label) => label.id)
-        .filter((id): id is string => Boolean(id)),
+  const [selectedLabelIds, setSelectedLabelIds] = useState<string[]>(() =>
+    (bug.labels ?? [])
+      .map((label) => label.id)
+      .filter((id): id is string => Boolean(id)),
   );
   const [newLabelInput, setNewLabelInput] = useState('');
   const [newLabels, setNewLabels] = useState<string[]>([]);
@@ -379,33 +378,35 @@ export function BugEditDialog({
                   }),
                 )
                 .map((label) => {
-                if (!label.id) {
-                  return null;
-                }
-                const selected = selectedLabelIds.includes(label.id);
-                return (
-                  <button
-                    key={label.id}
-                    type="button"
-                    onClick={() => toggleLabel(label.id as string)}
-                    className={cn(
-                      'rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
-                      selected
-                        ? 'border-blue-300 bg-blue-50 text-blue-700'
-                        : 'border-border bg-card text-muted-foreground hover:bg-muted',
-                    )}
-                  >
-                    #{label.name}
-                  </button>
-                );
-              })}
+                  if (!label.id) {
+                    return null;
+                  }
+                  const selected = selectedLabelIds.includes(label.id);
+                  return (
+                    <button
+                      key={label.id}
+                      type="button"
+                      onClick={() => toggleLabel(label.id as string)}
+                      className={cn(
+                        'rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors',
+                        selected
+                          ? 'border-blue-300 bg-blue-50 text-blue-700'
+                          : 'border-border bg-card text-muted-foreground hover:bg-muted',
+                      )}
+                    >
+                      #{label.name}
+                    </button>
+                  );
+                })}
               {newLabels.map((name) => (
                 <Badge key={name} variant="secondary" className="gap-1">
                   #{name}
                   <button
                     type="button"
                     onClick={() =>
-                      setNewLabels((prev) => prev.filter((item) => item !== name))
+                      setNewLabels((prev) =>
+                        prev.filter((item) => item !== name),
+                      )
                     }
                     aria-label={`Убрать метку ${name}`}
                   >

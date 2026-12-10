@@ -6,12 +6,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useCreateProject } from '@/api/generated/projects/projects';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -56,7 +51,9 @@ function isProjectNameConflict(error: ParsedApiError): boolean {
 
   const code = (error.code ?? '').toUpperCase();
   if (
-    /PROJECT.*NAME|NAME.*PROJECT|PROJECT.*EXIST|NAME.*EXIST|DUPLICATE/.test(code)
+    /PROJECT.*NAME|NAME.*PROJECT|PROJECT.*EXIST|NAME.*EXIST|DUPLICATE/.test(
+      code,
+    )
   ) {
     return true;
   }
@@ -82,9 +79,7 @@ function isGitRepositoryAccessError(error: ParsedApiError): boolean {
   }
 
   const details = error.details ?? [];
-  if (
-    details.some((detail) => /git|repository/i.test(detail.field ?? ''))
-  ) {
+  if (details.some((detail) => /git|repository/i.test(detail.field ?? ''))) {
     return true;
   }
 
@@ -238,9 +233,7 @@ export function ProjectWizardStep1({ onCreated }: ProjectWizardStep1Props) {
                 id="project-git-repository"
                 type="url"
                 placeholder="https://github.com/company/project"
-                aria-invalid={Boolean(
-                  form.formState.errors.gitRepositoryUrl,
-                )}
+                aria-invalid={Boolean(form.formState.errors.gitRepositoryUrl)}
                 {...form.register('gitRepositoryUrl')}
               />
               {form.formState.errors.gitRepositoryUrl && (

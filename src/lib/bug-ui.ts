@@ -217,7 +217,10 @@ export function parseMergeRequestLabel(url?: string | null): string {
   return 'Merge Request';
 }
 
-function translateHistoryValue(fieldName: string, value?: string | null): string {
+function translateHistoryValue(
+  fieldName: string,
+  value?: string | null,
+): string {
   if (!value) {
     return '—';
   }
@@ -290,9 +293,7 @@ export function formatHistoryEntry(entry: BugHistoryEntryDto): string {
     case 'component':
       return `Компонент: ${oldVal} → ${newVal}`;
     case 'labels':
-      return entry.newValue
-        ? `Метки: ${entry.newValue}`
-        : 'Метки очищены';
+      return entry.newValue ? `Метки: ${entry.newValue}` : 'Метки очищены';
     default:
       return `${field || 'Изменение'}: ${oldVal} → ${newVal}`;
   }

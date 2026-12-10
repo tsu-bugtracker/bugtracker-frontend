@@ -75,19 +75,13 @@ export function ProjectWizardSuccess({ project }: ProjectWizardSuccessProps) {
           {projectId ? (
             <>
               <Button asChild>
-                <Link
-                  to="/projects/$projectId/bugs"
-                  params={{ projectId }}
-                >
+                <Link to="/projects/$projectId/bugs" params={{ projectId }}>
                   Перейти в бэклог
                 </Link>
               </Button>
 
               <Button asChild variant="outline">
-                <Link
-                  to="/projects/$projectId/members"
-                  params={{ projectId }}
-                >
+                <Link to="/projects/$projectId/members" params={{ projectId }}>
                   Настроить команду
                 </Link>
               </Button>
