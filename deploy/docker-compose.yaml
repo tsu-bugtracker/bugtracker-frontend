@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: bugtracker-frontend:local
+    container_name: bugtracker-frontend-local
+    restart: unless-stopped
+    ports:
+      - "3000:80"

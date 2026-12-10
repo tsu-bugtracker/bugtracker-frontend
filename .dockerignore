@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.github
+.vscode
+.tanstack
+.env
+.env.*
+!.env.example
+docs
+AGENTS.md
+AGENTS.orchestrator.bak.md
+GEMINI.md
+*.log
