@@ -59,6 +59,7 @@ interface BugSidebarProps {
   subscriptionPending: boolean;
   overdueMyTasksCount?: number;
   developers?: ProjectMemberDto[];
+  returnsCount?: number;
   reopenOpen?: boolean;
   onToggleSubscription: () => void;
   onOpenEdit: () => void;
@@ -76,6 +77,7 @@ export function BugSidebar({
   subscriptionPending,
   overdueMyTasksCount = 0,
   developers = [],
+  returnsCount = 0,
   reopenOpen = false,
   onToggleSubscription,
   onOpenEdit,
@@ -289,6 +291,13 @@ export function BugSidebar({
               {bug.resolution ? BUG_RESOLUTION_LABELS_RU[bug.resolution] : '—'}
             </span>
           </div>
+
+          {returnsCount > 0 && (
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-muted-foreground">Возвраты</span>
+              <span className="font-medium">{returnsCount}</span>
+            </div>
+          )}
 
           <p className="border-t pt-3 text-xs text-muted-foreground">
             {planFootnote}
