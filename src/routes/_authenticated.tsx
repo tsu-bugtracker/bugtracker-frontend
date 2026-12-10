@@ -8,6 +8,7 @@ import {
 import { useGetCurrentProfile } from '@/api/generated/profile/profile';
 import { AppShell } from '@/components/layout/app-shell';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useRealtimeNotifications } from '@/hooks/use-realtime-notifications';
 import { useAuthStore } from '@/store/auth-store';
 
 export const Route = createFileRoute('/_authenticated')({
@@ -22,6 +23,8 @@ function AuthenticatedLayout() {
   const { data: profile, isPending, isError } = useGetCurrentProfile({
     query: { enabled: Boolean(accessToken) },
   });
+
+  useRealtimeNotifications(profile ? projectId : undefined);
 
   useEffect(() => {
     if (isError) {

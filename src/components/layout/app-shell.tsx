@@ -253,7 +253,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                 <Bell className="size-4" />
                 <span className="hidden sm:inline">Лента</span>
                 {unreadCount > 0 && (
-                  <span className="flex size-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-semibold text-white">
+                  <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] leading-none font-semibold text-white tabular-nums">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
