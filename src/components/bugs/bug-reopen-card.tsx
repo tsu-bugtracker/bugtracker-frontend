@@ -37,6 +37,7 @@ import {
 interface BugReopenCardProps {
   bug: BugDetailsDto;
   projectId: string;
+  closedAt?: string | null;
   onCancel: () => void;
   onSuccess: () => void;
 }
@@ -44,6 +45,7 @@ interface BugReopenCardProps {
 export function BugReopenCard({
   bug,
   projectId,
+  closedAt,
   onCancel,
   onSuccess,
 }: BugReopenCardProps) {
@@ -58,8 +60,8 @@ export function BugReopenCard({
   const [acknowledged, setAcknowledged] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const daysSinceUpdate = getDaysSince(bug.updatedAt);
-  const isOver30Days = daysSinceUpdate !== null && daysSinceUpdate > 30;
+  const daysSinceClose = getDaysSince(closedAt ?? bug.updatedAt);
+  const isOver30Days = daysSinceClose !== null && daysSinceClose > 30;
   const isReleasedFix = bug.fixedInRelease?.status === 'RELEASED';
   const isDuplicate = bug.resolution === 'DUPLICATE';
   const hasWarning = isOver30Days || isReleasedFix || isDuplicate;
