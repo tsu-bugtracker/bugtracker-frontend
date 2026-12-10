@@ -20,7 +20,11 @@ function AuthenticatedLayout() {
   const clearAuth = useAuthStore((s) => s.clearAuth);
   const params = useParams({ strict: false }) as { projectId?: string };
   const projectId = params.projectId;
-  const { data: profile, isPending, isError } = useGetCurrentProfile({
+  const {
+    data: profile,
+    isPending,
+    isError,
+  } = useGetCurrentProfile({
     query: { enabled: Boolean(accessToken) },
   });
 

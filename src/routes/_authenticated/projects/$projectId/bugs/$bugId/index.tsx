@@ -18,10 +18,7 @@ import {
 } from '@/api/generated/notifications/notifications';
 import { useGetCurrentProfile } from '@/api/generated/profile/profile';
 import { useGetMyTasks } from '@/api/generated/planning/planning';
-import {
-  useGetProject,
-  useListTeam,
-} from '@/api/generated/projects/projects';
+import { useGetProject, useListTeam } from '@/api/generated/projects/projects';
 import { BugAttachmentsCard } from '@/components/bugs/bug-attachments-card';
 import { BugClarifyCard } from '@/components/bugs/bug-clarify-card';
 import { BugCommitsCard } from '@/components/bugs/bug-commits-card';
@@ -43,7 +40,10 @@ import {
   formatShortDate,
   formatShortName,
 } from '@/lib/bug-ui';
-import { BUG_PRIORITY_LABELS_RU, BUG_STATUS_LABELS_RU } from '@/lib/permissions';
+import {
+  BUG_PRIORITY_LABELS_RU,
+  BUG_STATUS_LABELS_RU,
+} from '@/lib/permissions';
 import { cn } from '@/lib/utils';
 
 type BugTab = 'discussion' | 'history';
@@ -225,141 +225,141 @@ function BugDetailsPage() {
             aria-label="Хлебные крошки"
             className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
           >
-          <Link
-            to="/projects/$projectId/bugs"
-            params={{ projectId }}
-            className="hover:text-foreground"
-          >
-            {projectName}
-          </Link>
-          <span>/</span>
-          <Link
-            to="/projects/$projectId/bugs"
-            params={{ projectId }}
-            className="hover:text-foreground"
-          >
-            Баги
-          </Link>
-          <span>/</span>
-          {activeTab === 'history' ? (
-            <>
-              <button
-                type="button"
-                onClick={() => handleTabChange('discussion')}
-                className="hover:text-foreground"
-              >
-                {bug.key ?? bugId}
-              </button>
-              <span>/</span>
-              <span className="text-foreground">История</span>
-            </>
-          ) : (
-            <span className="text-foreground">{bug.key ?? bugId}</span>
-          )}
-        </nav>
-
-        {activeTab === 'history' ? (
-          <div className="space-y-1">
-            <h1 className="text-2xl font-bold tracking-tight">
-              История {bug.key ?? bugId}
-            </h1>
-            <p className="text-sm text-muted-foreground">
-              Все изменения сохраняются. События нельзя редактировать или
-              удалять.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="space-y-1">
-                <h1 className="text-2xl font-bold tracking-tight">
-                  {bug.title ?? 'Без названия'}
-                </h1>
-                <p className="text-xs text-muted-foreground">
-                  {bug.key ?? bugId} · {formatShortName(bug.author)} · создан{' '}
-                  {formatDateTime(bug.createdAt)}
-                </p>
-              </div>
-              {canEditBug && (
-                <Button
+            <Link
+              to="/projects/$projectId/bugs"
+              params={{ projectId }}
+              className="hover:text-foreground"
+            >
+              {projectName}
+            </Link>
+            <span>/</span>
+            <Link
+              to="/projects/$projectId/bugs"
+              params={{ projectId }}
+              className="hover:text-foreground"
+            >
+              Баги
+            </Link>
+            <span>/</span>
+            {activeTab === 'history' ? (
+              <>
+                <button
                   type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setEditOpen(true)}
+                  onClick={() => handleTabChange('discussion')}
+                  className="hover:text-foreground"
                 >
-                  <Pencil className="size-3.5" />
-                  Редактировать
-                </Button>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {bug.status && (
-                <Badge
-                  variant="outline"
-                  className={BUG_STATUS_BADGE_CLASS[bug.status]}
-                >
-                  {BUG_STATUS_LABELS_RU[bug.status]}
-                </Badge>
-              )}
-
-              {bug.priority && (
-                <span className="inline-flex items-center gap-1.5 px-1 text-xs font-medium text-foreground">
-                  <span
-                    className={cn(
-                      'size-2 rounded-full',
-                      BUG_PRIORITY_DOT_CLASS[bug.priority],
-                    )}
-                  />
-                  {BUG_PRIORITY_LABELS_RU[bug.priority]}
-                </span>
-              )}
-
-              {bug.overdue && bug.deadline && (
-                <Badge
-                  variant="outline"
-                  className="border-red-200 bg-red-50 text-red-700"
-                >
-                  Просрочен · {formatShortDate(bug.deadline)}
-                </Badge>
-              )}
-
-              {bug.targetRelease?.version && (
-                <Badge
-                  variant="outline"
-                  className="border-blue-200 bg-blue-50 text-blue-700"
-                >
-                  План-релиз {bug.targetRelease.version}
-                </Badge>
-              )}
-            </div>
-
-            {isArchived && (
-              <Alert className="border-border bg-muted/40">
-                <Info className="size-4 text-muted-foreground" />
-                <AlertDescription className="text-muted-foreground">
-                  {projectName} архивирован. Описание, вложения, коммиты, план и
-                  история доступны только для просмотра.
-                </AlertDescription>
-              </Alert>
+                  {bug.key ?? bugId}
+                </button>
+                <span>/</span>
+                <span className="text-foreground">История</span>
+              </>
+            ) : (
+              <span className="text-foreground">{bug.key ?? bugId}</span>
             )}
+          </nav>
 
-            {!isArchived &&
-              role === 'DEVELOPER' &&
-              bug.status !== 'CLOSED' &&
-              bug.assignee?.id &&
-              bug.assignee.id !== currentUserId && (
-                <Alert className="border-red-200 bg-red-50 text-red-900">
-                  <Info className="size-4 text-red-600" />
-                  <AlertDescription className="text-red-900">
-                    Баг уже занят: ответственный —{' '}
-                    {formatShortName(bug.assignee)}. Взять этот баг нельзя, но
-                    можно подписаться и следить за изменениями.
+          {activeTab === 'history' ? (
+            <div className="space-y-1">
+              <h1 className="text-2xl font-bold tracking-tight">
+                История {bug.key ?? bugId}
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Все изменения сохраняются. События нельзя редактировать или
+                удалять.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <h1 className="text-2xl font-bold tracking-tight">
+                    {bug.title ?? 'Без названия'}
+                  </h1>
+                  <p className="text-xs text-muted-foreground">
+                    {bug.key ?? bugId} · {formatShortName(bug.author)} · создан{' '}
+                    {formatDateTime(bug.createdAt)}
+                  </p>
+                </div>
+                {canEditBug && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setEditOpen(true)}
+                  >
+                    <Pencil className="size-3.5" />
+                    Редактировать
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {bug.status && (
+                  <Badge
+                    variant="outline"
+                    className={BUG_STATUS_BADGE_CLASS[bug.status]}
+                  >
+                    {BUG_STATUS_LABELS_RU[bug.status]}
+                  </Badge>
+                )}
+
+                {bug.priority && (
+                  <span className="inline-flex items-center gap-1.5 px-1 text-xs font-medium text-foreground">
+                    <span
+                      className={cn(
+                        'size-2 rounded-full',
+                        BUG_PRIORITY_DOT_CLASS[bug.priority],
+                      )}
+                    />
+                    {BUG_PRIORITY_LABELS_RU[bug.priority]}
+                  </span>
+                )}
+
+                {bug.overdue && bug.deadline && (
+                  <Badge
+                    variant="outline"
+                    className="border-red-200 bg-red-50 text-red-700"
+                  >
+                    Просрочен · {formatShortDate(bug.deadline)}
+                  </Badge>
+                )}
+
+                {bug.targetRelease?.version && (
+                  <Badge
+                    variant="outline"
+                    className="border-blue-200 bg-blue-50 text-blue-700"
+                  >
+                    План-релиз {bug.targetRelease.version}
+                  </Badge>
+                )}
+              </div>
+
+              {isArchived && (
+                <Alert className="border-border bg-muted/40">
+                  <Info className="size-4 text-muted-foreground" />
+                  <AlertDescription className="text-muted-foreground">
+                    {projectName} архивирован. Описание, вложения, коммиты, план
+                    и история доступны только для просмотра.
                   </AlertDescription>
                 </Alert>
               )}
-          </div>
-        )}
+
+              {!isArchived &&
+                role === 'DEVELOPER' &&
+                bug.status !== 'CLOSED' &&
+                bug.assignee?.id &&
+                bug.assignee.id !== currentUserId && (
+                  <Alert className="border-red-200 bg-red-50 text-red-900">
+                    <Info className="size-4 text-red-600" />
+                    <AlertDescription className="text-red-900">
+                      Баг уже занят: ответственный —{' '}
+                      {formatShortName(bug.assignee)}. Взять этот баг нельзя, но
+                      можно подписаться и следить за изменениями.
+                    </AlertDescription>
+                  </Alert>
+                )}
+            </div>
+          )}
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">

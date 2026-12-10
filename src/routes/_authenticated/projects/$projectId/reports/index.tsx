@@ -196,10 +196,15 @@ function ReportsPage() {
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <Card className="gap-4 py-5">
           <CardHeader>
-            <CardTitle className="text-base">Доступ к отчётам ограничен</CardTitle>
+            <CardTitle className="text-base">
+              Доступ к отчётам ограничен
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
-            <p>Просматривать аналитику и экспортировать отчёты может тимлид проекта.</p>
+            <p>
+              Просматривать аналитику и экспортировать отчёты может тимлид
+              проекта.
+            </p>
             <Button asChild variant="outline">
               <Link to="/projects/$projectId/bugs" params={{ projectId }}>
                 Вернуться к багам
@@ -251,9 +256,12 @@ function ReportsPage() {
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Отчёты и аналитика</h1>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Отчёты и аналитика
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Показатели качества, динамика багов и экспорт по проекту «{projectName}».
+            Показатели качества, динамика багов и экспорт по проекту «
+            {projectName}».
           </p>
         </div>
 
@@ -381,7 +389,9 @@ function ReportsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card className="gap-4 py-5">
           <CardHeader>
-            <CardTitle className="text-base">Распределение по статусам</CardTitle>
+            <CardTitle className="text-base">
+              Распределение по статусам
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {statusChartData.length === 0 ? (
@@ -411,7 +421,9 @@ function ReportsPage() {
 
         <Card className="gap-4 py-5">
           <CardHeader>
-            <CardTitle className="text-base">Распределение по приоритетам</CardTitle>
+            <CardTitle className="text-base">
+              Распределение по приоритетам
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {priorityChartData.length === 0 ? (
@@ -520,9 +532,9 @@ function ReportsPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-left text-xs font-medium text-muted-foreground">
-                    <th className="pb-2.5 pr-4">Ключ</th>
-                    <th className="pb-2.5 pr-4">Заголовок</th>
-                    <th className="pb-2.5 pr-4">Статус</th>
+                    <th className="pr-4 pb-2.5">Ключ</th>
+                    <th className="pr-4 pb-2.5">Заголовок</th>
+                    <th className="pr-4 pb-2.5">Статус</th>
                     <th className="pb-2.5 text-right">Создан</th>
                   </tr>
                 </thead>

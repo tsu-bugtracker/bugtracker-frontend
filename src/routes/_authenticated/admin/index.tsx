@@ -115,7 +115,8 @@ function AdminPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-sm text-muted-foreground">
             <p>
-              Раздел администрирования доступен только системным администраторам.
+              Раздел администрирования доступен только системным
+              администраторам.
             </p>
             <Button asChild variant="outline">
               <Link to="/projects">К списку проектов</Link>

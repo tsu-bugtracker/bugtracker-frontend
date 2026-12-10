@@ -11,10 +11,7 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
-import {
-  useLogin,
-  useResendVerification,
-} from '@/api/generated/auth/auth';
+import { useLogin, useResendVerification } from '@/api/generated/auth/auth';
 import { AuthCardLayout } from '@/components/auth/auth-card-layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -47,12 +44,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 type LoginErrorKind =
-  | 'invalid'
-  | 'blocked'
-  | 'unverified'
-  | 'rateLimit'
-  | 'service'
-  | 'unknown';
+  'invalid' | 'blocked' | 'unverified' | 'rateLimit' | 'service' | 'unknown';
 
 export const Route = createFileRoute('/login')({
   component: LoginPage,
@@ -73,7 +65,9 @@ function isGenericErrorMessage(message: string): boolean {
   );
 }
 
-function getLoginErrorKind(error: ParsedApiError | null): LoginErrorKind | null {
+function getLoginErrorKind(
+  error: ParsedApiError | null,
+): LoginErrorKind | null {
   if (!error) {
     return null;
   }
@@ -92,8 +86,7 @@ function getLoginErrorKind(error: ParsedApiError | null): LoginErrorKind | null 
     code.includes('NOT_VERIFIED') ||
     code.includes('UNVERIFIED') ||
     code.includes('INACTIVE') ||
-    (error.status === 403 &&
-      /not verified|inactive|email/i.test(error.message))
+    (error.status === 403 && /not verified|inactive|email/i.test(error.message))
   ) {
     return 'unverified';
   }
@@ -189,9 +182,7 @@ function BlockedState({
         </div>
 
         <Button asChild size="lg" className="w-full">
-          <a href="mailto:support@bugtracker.orexi4.ru">
-            Написать в поддержку
-          </a>
+          <a href="mailto:support@bugtracker.orexi4.ru">Написать в поддержку</a>
         </Button>
 
         <Button

@@ -134,9 +134,7 @@ export function BugReopenCard({
       ]);
       onSuccess();
     } catch (error) {
-      toast.error(
-        parseApiError(error).message || 'Не удалось переоткрыть баг',
-      );
+      toast.error(parseApiError(error).message || 'Не удалось переоткрыть баг');
     } finally {
       setSubmitting(false);
     }
@@ -258,9 +256,7 @@ export function BugReopenCard({
             <Button
               type="submit"
               disabled={
-                submitting ||
-                !comment.trim() ||
-                (hasWarning && !acknowledged)
+                submitting || !comment.trim() || (hasWarning && !acknowledged)
               }
             >
               {submitting ? 'Переоткрытие...' : 'Переоткрыть'}

@@ -97,9 +97,7 @@ export function BugCommitsCard({
       ]);
       toast.success('Связь с коммитом удалена');
     } catch (error) {
-      toast.error(
-        parseApiError(error).message || 'Не удалось отвязать коммит',
-      );
+      toast.error(parseApiError(error).message || 'Не удалось отвязать коммит');
     }
   };
 
@@ -151,7 +149,9 @@ export function BugCommitsCard({
 
                 return (
                   <div
-                    key={commit.id ?? commit.commitHash ?? commit.mergeRequestUrl}
+                    key={
+                      commit.id ?? commit.commitHash ?? commit.mergeRequestUrl
+                    }
                     className="space-y-2 rounded-md border p-3"
                   >
                     <div className="flex items-start justify-between gap-2">

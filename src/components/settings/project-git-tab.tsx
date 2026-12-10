@@ -154,7 +154,8 @@ export function ProjectGitTab({
         <CardContent className="space-y-4">
           {integration?.lastSyncedAt ? (
             <p className="text-xs text-muted-foreground">
-              Последняя синхронизация: {formatDateTime(integration.lastSyncedAt)}
+              Последняя синхронизация:{' '}
+              {formatDateTime(integration.lastSyncedAt)}
             </p>
           ) : null}
 

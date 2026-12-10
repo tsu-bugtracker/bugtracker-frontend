@@ -19,12 +19,7 @@ import {
 } from '@/api/generated/projects/projects';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -199,8 +194,8 @@ export function ProjectWizardStep2({
         <div className="flex gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
           <p>
-            Команда готова: в проекте есть тимлид и активный тестировщик.
-            Проект можно активировать.
+            Команда готова: в проекте есть тимлид и активный тестировщик. Проект
+            можно активировать.
           </p>
         </div>
       ) : (
@@ -374,9 +369,7 @@ export function ProjectWizardStep2({
                     cancelInvitation.variables?.invitationId === invitation.id;
 
                   return (
-                    <TableRow
-                      key={invitation.id ?? `invitation-${index}`}
-                    >
+                    <TableRow key={invitation.id ?? `invitation-${index}`}>
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-xs font-semibold text-amber-700">
@@ -474,9 +467,7 @@ export function ProjectWizardStep2({
             <Button
               type="button"
               className="bg-blue-600 text-white hover:bg-blue-700"
-              disabled={
-                !project?.hasActiveTester || finalizeMutation.isPending
-              }
+              disabled={!project?.hasActiveTester || finalizeMutation.isPending}
               onClick={() => finalizeMutation.mutate({ projectId })}
             >
               {finalizeMutation.isPending && (
