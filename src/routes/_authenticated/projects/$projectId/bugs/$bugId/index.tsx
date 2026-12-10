@@ -36,9 +36,11 @@ import { parseApiError } from '@/lib/api-error';
 import {
   BUG_PRIORITY_DOT_CLASS,
   BUG_STATUS_BADGE_CLASS,
+  countBugReturns,
   formatDateTime,
   formatShortDate,
   formatShortName,
+  getLatestClosedAt,
 } from '@/lib/bug-ui';
 import {
   BUG_PRIORITY_LABELS_RU,
@@ -207,6 +209,8 @@ function BugDetailsPage() {
 
   const projectName = project?.name ?? 'Проект';
   const envTags = parseEnvironmentTags(bug.environment);
+  const returnsCount = countBugReturns(historyQuery.data?.items);
+  const closedAt = getLatestClosedAt(historyQuery.data?.items);
   const canEditBug = !isArchived && role === 'TESTER';
   const canCollaborate =
     !isArchived &&
@@ -475,6 +479,7 @@ function BugDetailsPage() {
                 <BugReopenCard
                   bug={bug}
                   projectId={projectId}
+                  closedAt={closedAt}
                   onCancel={() => setReopenOpen(false)}
                   onSuccess={() => setReopenOpen(false)}
                 />
@@ -516,6 +521,7 @@ function BugDetailsPage() {
             }
             overdueMyTasksCount={overdueMyTasksCount}
             developers={developers}
+            returnsCount={returnsCount}
             reopenOpen={reopenOpen}
             onToggleSubscription={handleToggleSubscription}
             onOpenEdit={() => setEditOpen(true)}

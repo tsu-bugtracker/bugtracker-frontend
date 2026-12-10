@@ -331,3 +331,45 @@ export function getDaysSince(value?: string | null): number | null {
   const diffMs = Date.now() - timestamp;
   return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 }
+
+/**
+ * Counts how many times a bug was returned for rework based on status history.
+ */
+export function countBugReturns(entries?: BugHistoryEntryDto[]): number {
+  if (!entries?.length) {
+    return 0;
+  }
+  return entries.filter(
+    (entry) => entry.fieldName === 'status' && entry.newValue === 'RETURNED',
+  ).length;
+}
+
+/**
+ * Returns the latest timestamp when the bug transitioned to CLOSED status.
+ */
+export function getLatestClosedAt(
+  entries?: BugHistoryEntryDto[],
+): string | null {
+  if (!entries?.length) {
+    return null;
+  }
+
+  let latest: string | null = null;
+  let latestMs = -Infinity;
+
+  for (const entry of entries) {
+    if (
+      entry.fieldName === 'status' &&
+      entry.newValue === 'CLOSED' &&
+      entry.createdAt
+    ) {
+      const ms = new Date(entry.createdAt).getTime();
+      if (!Number.isNaN(ms) && ms > latestMs) {
+        latestMs = ms;
+        latest = entry.createdAt;
+      }
+    }
+  }
+
+  return latest;
+}
