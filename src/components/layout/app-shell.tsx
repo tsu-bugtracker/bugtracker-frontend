@@ -73,6 +73,21 @@ const NAV_ITEMS: Array<{
   { to: '/projects/$projectId/settings', label: 'Настройки', icon: Settings },
 ];
 
+function getSearchShortcutLabel(): string {
+  if (typeof navigator === 'undefined') {
+    return 'Ctrl+K';
+  }
+  const platform =
+    (
+      navigator as Navigator & {
+        userAgentData?: { platform?: string };
+      }
+    ).userAgentData?.platform ??
+    navigator.platform ??
+    navigator.userAgent;
+  return /mac|iphone|ipad|ipod/i.test(platform) ? '⌘K' : 'Ctrl+K';
+}
+
 export function AppShell({ children, profile, projectId }: AppShellProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -117,7 +132,8 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      const isKKey = event.code === 'KeyK' || event.key.toLowerCase() === 'k';
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && isKKey) {
         event.preventDefault();
         setSearchOpen(true);
       }
@@ -130,6 +146,10 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
   const displayName = profile?.fullName || profile?.email || 'Пользователь';
   const initials = displayName.slice(0, 2).toUpperCase();
   const unreadCount = notifications?.unreadCount ?? 0;
+  const searchPlaceholder = projectId
+    ? 'Поиск по ID и тексту'
+    : 'Поиск по названию проекта';
+  const searchShortcutLabel = getSearchShortcutLabel();
   const isActive = (path: string) =>
     pathname === path || pathname.startsWith(`${path}/`);
 
@@ -231,16 +251,16 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               className="hidden h-9 w-full max-w-md items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted sm:flex"
             >
               <Search className="size-4" />
-              <span className="flex-1 text-left">Поиск по ID и тексту</span>
+              <span className="flex-1 text-left">{searchPlaceholder}</span>
               <kbd className="pointer-events-none rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
-                ⌘K
+                {searchShortcutLabel}
               </kbd>
             </button>
             <Button
               variant="ghost"
               size="icon-sm"
               className="sm:hidden"
-              aria-label="Поиск"
+              aria-label={searchPlaceholder}
               onClick={() => setSearchOpen(true)}
             >
               <Search className="size-4" />
@@ -409,13 +429,11 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               autoFocus
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder={
-                projectId ? 'Поиск по ID и тексту' : 'Поиск по названию проекта'
-              }
+              placeholder={searchPlaceholder}
               className="h-9 border-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
             />
             <kbd className="pointer-events-none rounded border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              ⌘K
+              {searchShortcutLabel}
             </kbd>
           </div>
 

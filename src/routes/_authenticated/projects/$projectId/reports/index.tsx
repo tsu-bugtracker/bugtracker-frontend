@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, createFileRoute } from '@tanstack/react-router';
-import { Download } from 'lucide-react';
+import { Download, FileBarChart } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -52,6 +52,17 @@ function toLocalDateInput(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+function formatMetricValue(
+  value: number | null | undefined,
+  options?: { multiplier?: number; suffix?: string },
+): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return '—';
+  }
+  const scaled = options?.multiplier ? value * options.multiplier : value;
+  return `${scaled.toFixed(1)}${options?.suffix ?? ''}`;
 }
 
 function getDefaultPeriod(): { from: string; to: string } {
@@ -239,6 +250,58 @@ function ReportsPage() {
 
   const projectName = project?.name ?? 'Проект';
   const periodBugs = periodReport?.bugs ?? [];
+  const totalBugs = dashboard?.totalBugs ?? 0;
+
+  if (totalBugs === 0) {
+    return (
+      <div className="mx-auto max-w-6xl space-y-6 p-6">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Link
+            to="/projects/$projectId/bugs"
+            params={{ projectId }}
+            className="hover:text-foreground"
+          >
+            {projectName}
+          </Link>
+          <span>/</span>
+          <span className="text-foreground">Отчёты</span>
+        </nav>
+
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Отчёты и аналитика
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Показатели качества, динамика багов и экспорт по проекту «
+            {projectName}».
+          </p>
+        </div>
+
+        <Card className="py-12">
+          <CardContent className="flex flex-col items-center justify-center gap-3 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+              <FileBarChart className="size-6" />
+            </span>
+            <div className="max-w-md space-y-1">
+              <h2 className="text-base font-semibold">
+                Для отчёта пока нет данных
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                В проекте ещё нет зарегистрированных багов. Как только появятся
+                первые дефекты, здесь отобразятся показатели качества, графики
+                динамики и экспорт отчётов.
+              </p>
+            </div>
+            <Button asChild variant="outline" className="mt-2">
+              <Link to="/projects/$projectId/bugs" params={{ projectId }}>
+                Перейти к багам
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
@@ -316,27 +379,18 @@ function ReportsPage() {
         />
         <KpiCard
           label="Ср. решение (ч)"
-          value={
-            metrics?.avgResolutionTimeHours !== undefined
-              ? metrics.avgResolutionTimeHours.toFixed(1)
-              : '—'
-          }
+          value={formatMetricValue(metrics?.avgResolutionTimeHours)}
         />
         <KpiCard
           label="Ср. проверка (ч)"
-          value={
-            metrics?.avgVerificationTimeHours !== undefined
-              ? metrics.avgVerificationTimeHours.toFixed(1)
-              : '—'
-          }
+          value={formatMetricValue(metrics?.avgVerificationTimeHours)}
         />
         <KpiCard
           label="Переоткрытия"
-          value={
-            metrics?.reopenRate !== undefined
-              ? `${(metrics.reopenRate * 100).toFixed(1)}%`
-              : '—'
-          }
+          value={formatMetricValue(metrics?.reopenRate, {
+            multiplier: 100,
+            suffix: '%',
+          })}
         />
       </div>
 

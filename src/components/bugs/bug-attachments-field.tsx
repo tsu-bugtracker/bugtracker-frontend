@@ -62,6 +62,9 @@ export function BugAttachmentsField({
   };
 
   const removeItem = (id: string) => {
+    if (replaceTargetIdRef.current === id) {
+      replaceTargetIdRef.current = null;
+    }
     onChange(items.filter((item) => item.id !== id));
   };
 
@@ -104,17 +107,18 @@ export function BugAttachmentsField({
                   </div>
                 </div>
 
-                {isSizeError ? (
-                  <Button
-                    type="button"
-                    variant="link"
-                    size="sm"
-                    className="h-auto shrink-0 p-0 text-xs text-red-700"
-                    onClick={() => triggerReplace(item.id)}
-                  >
-                    Заменить
-                  </Button>
-                ) : (
+                <div className="flex shrink-0 items-center gap-3">
+                  {isSizeError && (
+                    <Button
+                      type="button"
+                      variant="link"
+                      size="sm"
+                      className="h-auto shrink-0 p-0 text-xs text-red-700"
+                      onClick={() => triggerReplace(item.id)}
+                    >
+                      Заменить
+                    </Button>
+                  )}
                   <Button
                     type="button"
                     variant="link"
@@ -124,7 +128,7 @@ export function BugAttachmentsField({
                   >
                     Удалить
                   </Button>
-                )}
+                </div>
               </div>
             );
           })}
