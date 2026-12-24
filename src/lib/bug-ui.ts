@@ -8,6 +8,7 @@ import type {
   ReleaseShortDtoStatus,
   UserShortDto,
 } from '@/api/generated/model';
+import { parseCalendarDate } from '@/lib/date';
 import {
   BUG_PRIORITY_LABELS_RU,
   BUG_STATUS_LABELS_RU,
@@ -81,8 +82,8 @@ export function formatShortDate(value?: string | null): string {
     return 'Без срока';
   }
 
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
+  const date = parseCalendarDate(value);
+  if (!date) {
     return value;
   }
 

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
+import { parseCalendarDate } from '@/lib/date';
 import { ROLE_LABELS_RU } from '@/lib/permissions';
 import { cn } from '@/lib/utils';
 
@@ -416,9 +417,9 @@ function formatProjectDate(value?: string) {
     return '—';
   }
 
-  const date = new Date(value);
+  const date = parseCalendarDate(value);
 
-  if (Number.isNaN(date.getTime())) {
+  if (!date) {
     return value;
   }
 
