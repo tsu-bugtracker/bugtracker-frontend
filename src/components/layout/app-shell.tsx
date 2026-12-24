@@ -73,6 +73,21 @@ const NAV_ITEMS: Array<{
   { to: '/projects/$projectId/settings', label: 'Настройки', icon: Settings },
 ];
 
+function getSearchShortcutLabel(): string {
+  if (typeof navigator === 'undefined') {
+    return 'Ctrl+K';
+  }
+  const platform =
+    (
+      navigator as Navigator & {
+        userAgentData?: { platform?: string };
+      }
+    ).userAgentData?.platform ??
+    navigator.platform ??
+    navigator.userAgent;
+  return /mac|iphone|ipad|ipod/i.test(platform) ? '⌘K' : 'Ctrl+K';
+}
+
 export function AppShell({ children, profile, projectId }: AppShellProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -133,6 +148,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
   const searchPlaceholder = projectId
     ? 'Поиск по ID и тексту'
     : 'Поиск по названию проекта';
+  const searchShortcutLabel = getSearchShortcutLabel();
   const isActive = (path: string) =>
     pathname === path || pathname.startsWith(`${path}/`);
 
@@ -236,7 +252,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               <Search className="size-4" />
               <span className="flex-1 text-left">{searchPlaceholder}</span>
               <kbd className="pointer-events-none rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
-                ⌘K
+                {searchShortcutLabel}
               </kbd>
             </button>
             <Button
@@ -416,7 +432,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
               className="h-9 border-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
             />
             <kbd className="pointer-events-none rounded border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              ⌘K
+              {searchShortcutLabel}
             </kbd>
           </div>
 
