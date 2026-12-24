@@ -132,7 +132,8 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      const isKKey = event.code === 'KeyK' || event.key.toLowerCase() === 'k';
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && isKKey) {
         event.preventDefault();
         setSearchOpen(true);
       }
