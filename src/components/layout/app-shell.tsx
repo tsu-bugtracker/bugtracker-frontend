@@ -288,7 +288,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="max-w-36 min-w-0 justify-between gap-1.5 px-2 sm:max-w-56 sm:gap-2"
+                  className="max-w-32 min-w-0 shrink justify-between gap-1.5 px-2 sm:max-w-44 sm:gap-2 lg:max-w-56"
                 >
                   <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                     <LayoutGrid className="size-4 shrink-0 text-muted-foreground" />
@@ -334,11 +334,11 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
             </Link>
           )}
 
-          <div className="flex min-w-0 flex-1 justify-end sm:justify-center sm:px-2">
+          <div className="flex min-w-8 flex-1 justify-end lg:justify-center lg:px-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-full max-w-md items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted sm:flex"
+              className="hidden h-9 w-full max-w-md items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted lg:flex"
             >
               <Search className="size-4 shrink-0" />
               <span className="flex-1 truncate text-left">
@@ -351,7 +351,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="shrink-0 sm:hidden"
+              className="shrink-0 lg:hidden"
               aria-label={searchPlaceholder}
               onClick={() => setSearchOpen(true)}
             >
