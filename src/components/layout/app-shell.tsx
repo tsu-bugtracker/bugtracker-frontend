@@ -280,7 +280,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
             </span>
           </Link>
 
-          <Separator orientation="vertical" className="hidden h-6 sm:block" />
+          <Separator orientation="vertical" className="h-6 shrink-0" />
 
           {projectId ? (
             <DropdownMenu>
@@ -442,7 +442,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
       {projectId && (
         <Dialog open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
-          <DialogContent className="top-0 left-0 flex h-full w-64 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-l-0 p-0 md:hidden">
+          <DialogContent className="top-0 left-0 flex h-full w-64 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-l-0 p-0 duration-300 ease-out data-[state=closed]:fade-out-100 data-[state=closed]:zoom-out-100 data-[state=closed]:slide-out-to-left data-[state=open]:fade-in-100 data-[state=open]:zoom-in-100 data-[state=open]:slide-in-from-left md:hidden">
             <DialogHeader className="sr-only">
               <DialogTitle>Навигация по проекту</DialogTitle>
               <DialogDescription>
