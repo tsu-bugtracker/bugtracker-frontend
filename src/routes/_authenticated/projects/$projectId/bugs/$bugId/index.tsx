@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { ArrowLeft, Info, Pencil } from 'lucide-react';
+import { ArrowLeft, Info } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   useGetBug,
@@ -274,27 +274,14 @@ function BugDetailsPage() {
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="space-y-1">
-                  <h1 className="text-2xl font-bold tracking-tight">
-                    {bug.title ?? 'Без названия'}
-                  </h1>
-                  <p className="text-xs text-muted-foreground">
-                    {bug.key ?? bugId} · {formatShortName(bug.author)} · создан{' '}
-                    {formatDateTime(bug.createdAt)}
-                  </p>
-                </div>
-                {canEditBug && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setEditOpen(true)}
-                  >
-                    <Pencil className="size-3.5" />
-                    Редактировать
-                  </Button>
-                )}
+              <div className="space-y-1">
+                <h1 className="text-2xl font-bold tracking-tight">
+                  {bug.title ?? 'Без названия'}
+                </h1>
+                <p className="text-xs text-muted-foreground">
+                  {bug.key ?? bugId} · {formatShortName(bug.author)} · создан{' '}
+                  {formatDateTime(bug.createdAt)}
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
