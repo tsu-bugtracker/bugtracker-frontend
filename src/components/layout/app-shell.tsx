@@ -9,6 +9,7 @@ import {
   FileBarChart,
   LayoutGrid,
   LogOut,
+  Menu,
   Rocket,
   Search,
   Settings,
@@ -97,6 +98,7 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const { data: project, isPending: projectPending } = useGetProject(
     projectId ?? '',
@@ -177,20 +179,108 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
     }
   };
 
+  const renderProjectSidebarContent = (onNavigate?: () => void) => (
+    <>
+      <div className="border-b px-4 py-4">
+        <p className="text-[11px] font-semibold tracking-wide text-muted-foreground">
+          РАБОЧЕЕ ПРОСТРАНСТВО
+        </p>
+        {projectPending && !resolvedProjectName ? (
+          <Skeleton className="mt-1 h-5 w-36" />
+        ) : (
+          <p className="mt-1 truncate text-sm font-semibold">
+            {resolvedProjectName ?? 'Проект'}
+          </p>
+        )}
+      </div>
+
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const active = isActive(
+            `/projects/${projectId}/${item.to.split('/').pop()}`,
+          );
+
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              params={{ projectId: projectId ?? '' }}
+              onClick={onNavigate}
+              className={cn(
+                'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                active
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+              )}
+            >
+              <Icon className="size-4 shrink-0" />
+              <span>{item.label}</span>
+              {item.to === '/projects/$projectId/bugs' &&
+                typeof openBugsCount === 'number' && (
+                  <span className="ml-auto text-xs font-medium">
+                    {openBugsCount}
+                  </span>
+                )}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="border-t p-3">
+        <p className="px-2 pb-2 text-[11px] font-semibold tracking-wide text-muted-foreground">
+          РОЛЬ В ПРОЕКТЕ
+        </p>
+        <div className="px-2">
+          {projectPending ? (
+            <Skeleton className="h-5 w-24 rounded-full" />
+          ) : project?.myRole ? (
+            <Badge variant="secondary">{ROLE_LABELS_RU[project.myRole]}</Badge>
+          ) : (
+            <Badge variant="outline">—</Badge>
+          )}
+        </div>
+        <Separator className="my-3" />
+        <Link
+          to="/projects"
+          onClick={onNavigate}
+          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <LayoutGrid className="size-4" />
+          Мои проекты
+        </Link>
+      </div>
+    </>
+  );
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <header className="sticky top-0 z-30 h-14 shrink-0 border-b bg-card">
-        <div className="flex h-full items-center gap-3 px-4">
-          <Link to="/projects" className="flex items-center gap-2">
+      <header className="sticky top-0 z-30 h-14 shrink-0 overflow-x-clip border-b bg-card">
+        <div className="flex h-full items-center gap-1.5 px-2 sm:gap-3 sm:px-4">
+          {projectId && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="shrink-0 md:hidden"
+              aria-label="Меню проекта"
+              aria-expanded={mobileNavOpen}
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Menu className="size-5" />
+            </Button>
+          )}
+
+          <Link to="/projects" className="flex shrink-0 items-center gap-2">
             <span className="flex size-8 items-center justify-center rounded-md bg-blue-600 text-sm font-bold text-white">
               bt
             </span>
-            <span className="text-base font-semibold tracking-tight">
+            <span className="hidden text-base font-semibold tracking-tight sm:inline">
               BugTrack
             </span>
           </Link>
 
-          <Separator orientation="vertical" className="h-6" />
+          <Separator orientation="vertical" className="hidden h-6 sm:block" />
 
           {projectId ? (
             <DropdownMenu>
@@ -198,12 +288,12 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="max-w-56 justify-between gap-2"
+                  className="max-w-32 min-w-0 shrink justify-between gap-1.5 px-2 sm:max-w-44 sm:gap-2 lg:max-w-56"
                 >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <LayoutGrid className="size-4 text-muted-foreground" />
+                  <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                    <LayoutGrid className="size-4 shrink-0 text-muted-foreground" />
                     {projectPending && !resolvedProjectName ? (
-                      <Skeleton className="h-4 w-24" />
+                      <Skeleton className="h-4 w-20 sm:w-24" />
                     ) : (
                       <span className="truncate">
                         {resolvedProjectName ?? 'Проект'}
@@ -238,28 +328,30 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
           ) : (
             <Link
               to="/projects"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="truncate text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               Мои проекты
             </Link>
           )}
 
-          <div className="flex flex-1 justify-center px-2">
+          <div className="flex min-w-8 flex-1 justify-end lg:justify-center lg:px-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-full max-w-md items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted sm:flex"
+              className="hidden h-9 w-full max-w-md items-center gap-2 rounded-md border border-input bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:bg-muted lg:flex"
             >
-              <Search className="size-4" />
-              <span className="flex-1 text-left">{searchPlaceholder}</span>
-              <kbd className="pointer-events-none rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+              <Search className="size-4 shrink-0" />
+              <span className="flex-1 truncate text-left">
+                {searchPlaceholder}
+              </span>
+              <kbd className="pointer-events-none shrink-0 rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                 {searchShortcutLabel}
               </kbd>
             </button>
             <Button
               variant="ghost"
               size="icon-sm"
-              className="sm:hidden"
+              className="shrink-0 lg:hidden"
               aria-label={searchPlaceholder}
               onClick={() => setSearchOpen(true)}
             >
@@ -267,10 +359,15 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
             </Button>
           </div>
 
-          <div className="flex items-center gap-1">
-            <Button asChild variant="ghost" size="sm" className="gap-2">
-              <Link to="/notifications">
-                <Bell className="size-4" />
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className="gap-1.5 px-2 sm:gap-2"
+            >
+              <Link to="/notifications" aria-label="Лента уведомлений">
+                <Bell className="size-4 shrink-0" />
                 <span className="hidden sm:inline">Лента</span>
                 {unreadCount > 0 && (
                   <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] leading-none font-semibold text-white tabular-nums">
@@ -282,14 +379,18 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-2 px-2">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-1 px-1.5 sm:gap-2 sm:px-2"
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-semibold text-white">
                     {initials}
                   </span>
                   <span className="hidden max-w-32 truncate sm:inline">
                     {displayName}
                   </span>
-                  <ChevronDown className="size-3.5 text-muted-foreground" />
+                  <ChevronDown className="hidden size-3.5 text-muted-foreground sm:block" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
@@ -332,80 +433,26 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
       <div className="flex flex-1">
         {projectId && (
           <aside className="hidden w-60 shrink-0 flex-col border-r bg-card md:flex">
-            <div className="border-b px-4 py-4">
-              <p className="text-[11px] font-semibold tracking-wide text-muted-foreground">
-                РАБОЧЕЕ ПРОСТРАНСТВО
-              </p>
-              {projectPending && !resolvedProjectName ? (
-                <Skeleton className="mt-1 h-5 w-36" />
-              ) : (
-                <p className="mt-1 truncate text-sm font-semibold">
-                  {resolvedProjectName ?? 'Проект'}
-                </p>
-              )}
-            </div>
-
-            <nav className="flex-1 space-y-1 p-3">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(
-                  `/projects/${projectId}/${item.to.split('/').pop()}`,
-                );
-
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    params={{ projectId }}
-                    className={cn(
-                      'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                      active
-                        ? 'bg-blue-50 text-blue-600'
-                        : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                    )}
-                  >
-                    <Icon className="size-4" />
-                    <span>{item.label}</span>
-                    {item.to === '/projects/$projectId/bugs' &&
-                      typeof openBugsCount === 'number' && (
-                        <span className="ml-auto text-xs font-medium">
-                          {openBugsCount}
-                        </span>
-                      )}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <div className="border-t p-3">
-              <p className="px-2 pb-2 text-[11px] font-semibold tracking-wide text-muted-foreground">
-                РОЛЬ В ПРОЕКТЕ
-              </p>
-              <div className="px-2">
-                {projectPending ? (
-                  <Skeleton className="h-5 w-24 rounded-full" />
-                ) : project?.myRole ? (
-                  <Badge variant="secondary">
-                    {ROLE_LABELS_RU[project.myRole]}
-                  </Badge>
-                ) : (
-                  <Badge variant="outline">—</Badge>
-                )}
-              </div>
-              <Separator className="my-3" />
-              <Link
-                to="/projects"
-                className="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                <LayoutGrid className="size-4" />
-                Мои проекты
-              </Link>
-            </div>
+            {renderProjectSidebarContent()}
           </aside>
         )}
 
         <main className="min-w-0 flex-1">{children}</main>
       </div>
+
+      {projectId && (
+        <Dialog open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+          <DialogContent className="top-0 left-0 flex h-full w-64 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-y-0 border-l-0 p-0 duration-300 ease-out data-[state=closed]:fade-out-100 data-[state=closed]:zoom-out-100 data-[state=closed]:slide-out-to-left data-[state=open]:fade-in-100 data-[state=open]:zoom-in-100 data-[state=open]:slide-in-from-left md:hidden">
+            <DialogHeader className="sr-only">
+              <DialogTitle>Навигация по проекту</DialogTitle>
+              <DialogDescription>
+                Разделы проекта {resolvedProjectName ?? ''}
+              </DialogDescription>
+            </DialogHeader>
+            {renderProjectSidebarContent(() => setMobileNavOpen(false))}
+          </DialogContent>
+        </Dialog>
+      )}
 
       <Dialog open={searchOpen} onOpenChange={handleSearchOpenChange}>
         <DialogContent

@@ -688,12 +688,12 @@ function BugsPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="pl-6">ID</TableHead>
+                        <TableHead className="pl-4 sm:pl-6">ID</TableHead>
                         <TableHead>Заголовок</TableHead>
                         <TableHead>Статус</TableHead>
                         <TableHead>Приоритет</TableHead>
                         <TableHead>Ответственный</TableHead>
-                        <TableHead className="pr-6">Срок</TableHead>
+                        <TableHead className="pr-4 sm:pr-6">Срок</TableHead>
                       </TableRow>
                     </TableHeader>
 
@@ -739,7 +739,7 @@ function BugsPage() {
                                   }
                                 }}
                               >
-                                <TableCell className="pl-6">
+                                <TableCell className="pl-4 sm:pl-6">
                                   <Link
                                     to="/projects/$projectId/bugs/$bugId"
                                     params={{
@@ -753,7 +753,7 @@ function BugsPage() {
                                   </Link>
                                 </TableCell>
 
-                                <TableCell>
+                                <TableCell className="max-w-[180px] sm:max-w-[200px] lg:max-w-[360px]">
                                   <div className="min-w-0">
                                     <p className="truncate font-medium text-foreground">
                                       {bug.title ?? 'Без названия'}
@@ -810,7 +810,7 @@ function BugsPage() {
                                   </span>
                                 </TableCell>
 
-                                <TableCell className="pr-6">
+                                <TableCell className="pr-4 sm:pr-6">
                                   {!bug.deadline ? (
                                     <span className="text-sm whitespace-nowrap text-muted-foreground">
                                       Без срока
