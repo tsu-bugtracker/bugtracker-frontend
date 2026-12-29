@@ -280,7 +280,10 @@ export function AppShell({ children, profile, projectId }: AppShellProps) {
             </span>
           </Link>
 
-          <Separator orientation="vertical" className="h-6 shrink-0" />
+          <Separator
+            orientation="vertical"
+            className="mx-1 h-6 shrink-0 sm:mx-0"
+          />
 
           {projectId ? (
             <DropdownMenu>
